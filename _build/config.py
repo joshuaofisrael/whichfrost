@@ -10,7 +10,7 @@ Paths are always root-relative, and the build always writes CNAME as whichfrost.
 
 GA4_ID is the Google Analytics 4 measurement id. Keep it "" until the owner pastes a
 G- id from the Google Analytics admin. `python3 _build/check.py --launch` fails while
-it is empty. The id is public once a visitor allows gtag. Do not put a secret here.
+it is empty. The id is public in the page source. Do not put a secret here.
 """
 SITE_INDEXABLE = False
 
@@ -49,6 +49,7 @@ ADSENSE_PUB = "ca-pub-5681559774142917"
 # Shared JI Ventures Analytics 2 token, same beacon Which Cabin uses at launch. Launch build only.
 CF_BEACON_TOKEN = "eac63f2b5dbc4539a2d95249baab6472"
 # Owner pastes G-XXXXXXXXXX. Empty on purpose until then. Launch check fails while empty.
+# gtag.js loads on every indexable page. Consent Mode v2 gates analytics cookies.
 GA4_ID = "G-31Y999EGZ5"
 CONTACT_EMAIL = "joshuaofisrael@gmail.com"
 MAX_MILES = 50.0

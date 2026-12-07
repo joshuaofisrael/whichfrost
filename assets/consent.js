@@ -13,13 +13,9 @@
     writeConsent(value);
     if (typeof gtag === "function") {
       gtag("consent", "update", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
         analytics_storage: value === "granted" ? "granted" : "denied"
       });
     }
-    if (value === "granted" && typeof window.wfLoadGA4 === "function") window.wfLoadGA4();
     var el = document.getElementById("consent-banner");
     if (el) el.remove();
   }
@@ -34,7 +30,7 @@
     el.setAttribute("aria-labelledby", "consent-title");
     el.setAttribute("aria-describedby", "consent-text");
     el.innerHTML = '<p id="consent-title"><strong>Analytics choice</strong></p>'
-      + '<p id="consent-text">Which Frost loads Google Analytics 4 only after you allow it. Cloudflare Web Analytics does not use cookies. <a href="/privacy/#cookies">Privacy</a></p>'
+      + '<p id="consent-text">Google Analytics loads on every visit. In the EEA, UK and Switzerland, analytics cookies are set only after Allow analytics. Elsewhere, analytics is on unless you choose No thanks. Cloudflare Web Analytics does not use cookies. <a href="/privacy/#cookies">Privacy</a></p>'
       + '<p class="btnrow"><button type="button" class="btn" id="consent-accept">Allow analytics</button> '
       + '<button type="button" class="btn alt" id="consent-deny">No thanks</button></p>';
     document.body.appendChild(el);

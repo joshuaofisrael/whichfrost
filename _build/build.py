@@ -2,7 +2,7 @@
 """Build whichfrost.com. Paths are always root-relative. CNAME is always written.
 
   python3 _build/build.py            # noindex on every page (SITE_INDEXABLE in config.py)
-  python3 _build/build.py --launch   # indexable, Cloudflare beacon, GA4 after consent
+  python3 _build/build.py --launch   # indexable, Cloudflare beacon, GA4 Consent Mode v2
 
 Then: python3 _build/check.py [--launch] && python3 _build/legal_gate.py check
 """
@@ -200,8 +200,11 @@ def faq_ld(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
-# Consent Mode v2 defaults stay denied. gtag.js is requested only from consent.js after Allow.
-GA4_SNIPPET = """<script id="ga4-loader">
+# Advanced Consent Mode v2. gtag.js loads on every indexable page.
+# The EEA/UK/CH default (analytics denied) is first. Everywhere else analytics is granted.
+# A stored wf-ga4-consent of denied is applied before config and always wins.
+# Ad storage stays denied. __GA4__ is replaced with GA4_ID.
+GA4_SNIPPET = """<script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', {
@@ -209,25 +212,30 @@ gtag('consent', 'default', {
   'ad_user_data': 'denied',
   'ad_personalization': 'denied',
   'analytics_storage': 'denied',
+  'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
   'wait_for_update': 500
+});
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'granted'
 });
 gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
-window.WF_GA4_ID = __GA4__;
-window.wfLoadGA4 = function () {
-  var id = window.WF_GA4_ID || '';
-  if (!/^G-[A-Z0-9]+$/.test(id)) return;
-  if (document.getElementById('ga4-gtag')) return;
-  var s = document.createElement('script');
-  s.id = 'ga4-gtag';
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-  document.head.appendChild(s);
-  gtag('js', new Date());
-  gtag('config', id);
-};
+try {
+  var wfChoice = localStorage.getItem('wf-ga4-consent');
+  if (wfChoice === 'denied') {
+    gtag('consent', 'update', {'analytics_storage': 'denied'});
+  } else if (wfChoice === 'granted') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+  }
+} catch (e) {}
+gtag('js', new Date());
+gtag('config', '__GA4__');
 </script>
-<script src="/assets/consent.js?v=1" defer></script>"""
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA4__"></script>
+"""
 
 # AdSense low-value-content fix (20 Nov 2026): paths listed in _build/thin-noindex.txt
 # get noindex,follow and stay out of the sitemap until they have real unique substance.
@@ -265,11 +273,15 @@ def page(path, title, desc, body, crumbs=None, schemas=None, noindex=False, lega
     if INDEXABLE:
         beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                   f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
-        ga4 = GA4_SNIPPET.replace("__GA4__", json.dumps(GA4_ID))
+        if not re.fullmatch(r"G-[A-Z0-9]+", GA4_ID or ""):
+            raise SystemExit("GA4_ID missing")
+        ga4_head = GA4_SNIPPET.replace("__GA4__", GA4_ID)
+        consent_js = '<script src="/assets/consent.js?v=2" defer></script>'
         adsense = ""  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
     else:
         beacon = "<!-- cf-beacon: added when SITE_INDEXABLE is true -->"
-        ga4 = ""
+        ga4_head = ""
+        consent_js = ""
         adsense = ""
     nav = [("Home", "/"), ("States", "/states/"), ("Zones", "/zones/"), ("Sources", "/methodology/")]
     nav_html = "".join(
@@ -279,7 +291,7 @@ def page(path, title, desc, body, crumbs=None, schemas=None, noindex=False, lega
     crumb = crumbs_html(crumbs)
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
+{ga4_head}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url("/og.png")}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css?v=4">{adsense}{scripts}
@@ -289,7 +301,7 @@ def page(path, title, desc, body, crumbs=None, schemas=None, noindex=False, lega
 <footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: {E(FOOT)}</p>
 <p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/image-policy/">Image policy</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/contact/">Contact</a> | <a href="/privacy/#cookies" id="cookie-settings">Cookie settings</a></p>
 </div></footer>
-<script src="/assets/site.js?v=1" defer></script>{ga4}{beacon}
+<script src="/assets/site.js?v=1" defer></script>{consent_js}{beacon}
 </body></html>'''
     if "—" in doc or "–" in doc:
         raise SystemExit("emdash in " + path)
@@ -1845,7 +1857,7 @@ def legal_pages():
 <h2>Accuracy</h2><p>We cite the station and the publication. We make no warranty that a page is complete or free of error. Report a mistake on the <a href="/contact/">contact page</a>.</p>
 <h2>Acceptable use</h2><p>You may read the site and share links. You may not scrape it in bulk, republish the original text or the compiled city tables without permission, misuse the contact form, or try to disrupt the site.</p>
 <h2>Intellectual property</h2><p>Original text, the compiled tables, and the site design belong to Joshua Israel Ventures LLC. NOAA, Census, USDA, and extension names belong to their publishers and are used to identify sources.</p>
-<h2>Third party services</h2><p>The site is hosted on GitHub Pages and links to NOAA, Census, USDA, PRISM, and extension sites. The contact form can send mail through FormSubmit. The public site loads Cloudflare Web Analytics, and it loads Google Analytics 4 only if you allow it. See the <a href="/privacy/">privacy policy</a>. We are not responsible for those services.</p>
+<h2>Third party services</h2><p>The site is hosted on GitHub Pages and links to NOAA, Census, USDA, PRISM, and extension sites. The contact form can send mail through FormSubmit. The public site loads Cloudflare Web Analytics, and it loads Google Analytics 4 on every visit. See the <a href="/privacy/">privacy policy</a>. We are not responsible for those services.</p>
 <h2>Disclaimer of warranties and limitation of liability</h2><p>The site is provided "as is" and "as available". To the fullest extent permitted by law, Joshua Israel Ventures LLC disclaims all warranties, express or implied, and is not liable for indirect, incidental, special, consequential, or punitive damages, or any loss from use of the site. Our total liability for any claim relating to the site is limited to 100 U.S. dollars.</p>
 <h2>Indemnity</h2><p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or your breach of these terms.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of the State of Florida, without regard to conflict of law rules. Disputes will be heard in the state or federal courts in Florida, and you consent to that jurisdiction.</p>
@@ -1854,11 +1866,11 @@ def legal_pages():
            "Privacy policy", f'''<p>Last updated {LEGAL_UPDATED_H}. This policy explains how Which Frost (whichfrost.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
 <h2>Analytics</h2><p>Which Frost names the two analytics tools the public site uses.</p>
 <p>Cloudflare Web Analytics loads on every public page. It does not use cookies and does not track you across sites. It records basic, aggregated information such as the page, the referrer, the browser, and the country. The preview build does not load it.</p>
-<p>Google Analytics 4 loads on a public page only after you choose Allow analytics on the consent banner. The preview build does not load it. The Google tag is not requested until that choice. Until then, Consent Mode v2 defaults keep ad storage, ad user data, ad personalization, and analytics storage denied.</p>
+<p>Google Analytics 4 loads on every visit. The preview build does not load it. In the EEA, UK and Switzerland, analytics cookies are set only after Accept (the Allow analytics button), and before that only cookieless pings are sent. Elsewhere, analytics is on by default, and visitors can turn it off with Reject (the No thanks button) or Cookie settings, or with the Google Analytics opt-out add-on. Ad storage, ad user data, and ad personalization stay denied.</p>
 <h2>Contact</h2><p>If you email us or use the contact form, your name, email address, and message are used to reply. The form is delivered by FormSubmit (formsubmit.co). We keep messages only as long as needed to respond.</p>
 <h2>Advertising</h2><p>Which Frost loads the Google AdSense script and a <code>google-adsense-account</code> meta tag (publisher {ADSENSE_PUB}) on public pages so the site can be verified for Google AdSense. No ad units are placed on pages today, so you should not see display ads. If we start showing ads, they will be labeled, and this policy and the <a href="/ad-disclosure/">advertising disclosure</a> will say so. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>.</p>
 <h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
-<h2 id="cookies">Cookies</h2><p>Which Frost does not set its own cookie. The allow or refuse choice is stored in this browser's local storage as wf-ga4-consent, with the value granted or denied, so the banner can stay dismissed. If you allow analytics, Google Analytics 4 may set its own cookies and receive the page address. Consent Mode v2 still defaults ad storage, ad user data, and ad personalization to denied while no ad units are shown.</p>
+<h2 id="cookies">Cookies</h2><p>Which Frost does not set its own cookie. The allow or refuse choice is stored in this browser's local storage as wf-ga4-consent, with the value granted or denied, so the banner can stay dismissed. Google Analytics 4 may set its own cookies and receive the page address when analytics storage is granted. In the EEA, UK and Switzerland that happens only after Accept. Elsewhere it is on by default until Reject or Cookie settings. Ad storage, ad user data, and ad personalization stay denied.</p>
 <p>Choose Cookie settings in the footer to change your choice. Blocking cookies and local storage does not block the frost dates. See the <a href="/ad-disclosure/">advertising disclosure</a>.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2><p>You can ask us to access, correct, or delete personal information we hold. Use the <a href="/contact/">contact page</a>. Residents of some states and countries may have additional rights, which we will honor.</p>
