@@ -8,7 +8,7 @@ a city page that does not cite its station, or a frost date on the page that is 
 NOAA value.
 
 With --launch (or SITE_INDEXABLE), also fails if GA4_ID is empty, if any page lacks the
-Cloudflare beacon, or if any page lacks the GA4 loader. Only 404.html may contain noindex.
+Cloudflare beacon, or if any page lacks the GA4 tag in the head. Only 404.html may contain noindex.
 """
 import glob, json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,10 +85,17 @@ for f in files:
             fail(f"noindex {rel}")
         if "static.cloudflareinsights.com/beacon.min.js" not in raw:
             fail(f"nobeacon {rel}")
-        if "wfLoadGA4" not in raw or "https://www.googletagmanager.com/gtag/js?id=" not in raw:
+        head, _, _rest = raw.partition("</head>")
+        if GA4_OK and f"https://www.googletagmanager.com/gtag/js?id={GA4_ID}" not in head:
             fail(f"noga4 {rel}")
-        if "gtag('consent', 'default'" not in raw or "'analytics_storage': 'denied'" not in raw:
+        if head.count("gtag('consent', 'default'") < 2 or "'analytics_storage': 'denied'" not in head or "'analytics_storage': 'granted'" not in head:
             fail(f"noconsent {rel}")
+        choice = head.find("wf-ga4-consent")
+        config = head.find("gtag('config'")
+        if choice < 0 or config < 0 or choice > config:
+            fail(f"consent-order {rel}")
+        if "wfLoadGA4" in raw or "ga-disable-" in raw:
+            fail(f"oldgate {rel}")
         if 'src="/assets/consent.js' not in raw:
             fail(f"noconsentjs {rel}")
         if GA4_OK and GA4_ID not in raw:
@@ -96,7 +103,7 @@ for f in files:
     else:
         if "noindex" not in raw:
             fail(f"preview-missing-noindex {rel}")
-        if "wfLoadGA4" in raw or "static.cloudflareinsights.com/beacon.min.js" in raw:
+        if "wfLoadGA4" in raw or "https://www.googletagmanager.com/gtag/js" in raw or "static.cloudflareinsights.com/beacon.min.js" in raw:
             fail(f"preview-analytics {rel}")
     if "—" in raw or "–" in raw:
         fail(f"dash {rel}")
