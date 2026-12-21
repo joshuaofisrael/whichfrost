@@ -1,0 +1,342 @@
+city,state,population_2024_estimate,usda_zone_2023,noaa_station_id,noaa_station_name,miles_city_to_station,median_last_32F_spring,median_first_32F_fall,spring_1_in_10_years_freeze_after,fall_1_in_10_years_freeze_before,median_days_between_32F,whichfrost_page
+New York,NY,8478072,7b,USC00305796,"NY AVE V BROOKLYN, NY US",5.2,Apr 1,Nov 19,Apr 12,Nov 6,233,https://whichfrost.com/ny/new-york/
+Los Angeles,CA,3878704,10b,USC00042214,"CULVER CITY, CA US",1.0,,,,,365,https://whichfrost.com/ca/los-angeles/
+Chicago,IL,2721308,6a,USC00111550,"CHICAGO NORTHERLY IS, IL US",4.1,Apr 10,Nov 5,Apr 25,Oct 24,208,https://whichfrost.com/il/chicago/
+Houston,TX,2390125,9b,USC00414326,"HOUSTON-PORT, TX US",7.1,Feb 2,Dec 25,Mar 5,Nov 27,327,https://whichfrost.com/tx/houston/
+Phoenix,AZ,1673164,9b,USW00003184,"PHOENIX DEER VALLEY MUNI AP, AZ US",8.0,Jan 8,Dec 25,Feb 12,Dec 5,354,https://whichfrost.com/az/phoenix/
+Philadelphia,PA,1573916,7b,USC00366886,"PHILA FRANKLIN INST, PA US",4.1,Mar 30,Nov 17,Apr 12,Nov 4,232,https://whichfrost.com/pa/philadelphia/
+San Antonio,TX,1526656,9a,USC00417947,"SAN ANTONIO INCARNATE WORD, TX US",3.2,Feb 25,Nov 28,Mar 19,Nov 7,277,https://whichfrost.com/tx/san-antonio/
+San Diego,CA,1404452,10b,USW00003131,"SAN DIEGO MONTGOMERY FLD, CA US",0.2,,,,,365,https://whichfrost.com/ca/san-diego/
+Dallas,TX,1326087,8b,USW00013960,"DALLAS LOVE FLD, TX US",6.6,Mar 2,Nov 29,Mar 19,Nov 10,272,https://whichfrost.com/tx/dallas/
+Jacksonville,FL,1009833,9b,USW00093837,"JACKSONVILLE NAS, FL US",7.2,Feb 1,Jan 5,Mar 3,Dec 3,330,https://whichfrost.com/fl/jacksonville/
+Fort Worth,TX,1008106,8b,USW00093904,"FT WORTH MEACHAM FLD NAAF, TX US",2.4,Mar 5,Nov 24,Mar 25,Nov 3,264,https://whichfrost.com/tx/fort-worth/
+San Jose,CA,997368,9b,USC00047821,"SAN JOSE, CA US",6.1,Jan 2,Dec 25,Jan 23,Dec 4,362,https://whichfrost.com/ca/san-jose/
+Austin,TX,993588,9a,USW00013958,"AUSTIN-CAMP MABRY, TX US",1.6,Feb 20,Dec 3,Mar 14,Nov 15,291,https://whichfrost.com/tx/austin/
+Charlotte,NC,943476,8a,USW00013881,"CHARLOTTE DOUGLAS AP, NC US",7.1,Mar 30,Nov 3,Apr 14,Oct 22,221,https://whichfrost.com/nc/charlotte/
+Columbus,OH,933263,6b,USC00331785,"COLUMBUS WCMH, OH US",3.6,Apr 20,Oct 24,May 7,Oct 13,185,https://whichfrost.com/oh/columbus/
+Indianapolis,IN,891484,6b,USC00124272,"INDIANAPOLIS SE SIDE, IN US",5.9,Apr 20,Oct 21,May 5,Oct 7,183,https://whichfrost.com/in/indianapolis/
+San Francisco,CA,827526,10a,USC00047767,"SAN FRANCISCO OCEANSIDE, CA US",28.8,Dec 30,Dec 25,Mar 13,Nov 26,365,https://whichfrost.com/ca/san-francisco/
+Seattle,WA,780995,9a,USW00094290,"SEATTLE SAND PT WSFO, WA US",6.5,Mar 8,Nov 23,Mar 29,Nov 4,259,https://whichfrost.com/wa/seattle/
+Denver,CO,729019,6a,USW00023062,"DENVER-STAPLETON, CO US",0.6,May 4,Oct 8,May 16,Sep 25,156,https://whichfrost.com/co/denver/
+Oklahoma City,OK,712919,7b,USW00013967,"OKLAHOMA CITY WILL ROGERS AP, OK US",7.3,Apr 4,Nov 2,Apr 20,Oct 21,213,https://whichfrost.com/ok/oklahoma-city/
+Nashville,TN,704963,7b,USC00408238,"SHELBY BOTTOMS NATURE, TN US",3.4,Apr 1,Oct 31,Apr 16,Oct 18,213,https://whichfrost.com/tn/nashville/
+Washington,DC,702250,8a,USC00186350,"NATL ARBORETUM DC, MD US",2.6,Mar 29,Nov 8,Apr 11,Oct 26,224,https://whichfrost.com/dc/washington/
+El Paso,TX,681723,8b,USW00023044,"EL PASO INTL AP, TX US",4.1,Mar 2,Nov 20,Mar 19,Nov 6,261,https://whichfrost.com/tx/el-paso/
+Las Vegas,NV,678922,9a,USW00053123,"LAS VEGAS AIR TERMINAL, NV US",4.1,Jan 24,Dec 10,Feb 19,Nov 24,323,https://whichfrost.com/nv/las-vegas/
+Boston,MA,673458,7a,USW00014739,"BOSTON LOGAN INTL AP, MA US",1.6,Apr 4,Nov 9,Apr 17,Oct 29,218,https://whichfrost.com/ma/boston/
+Detroit,MI,645705,6b,USC00202016,"DEARBORN #2, MI US",4.4,Apr 27,Oct 25,May 11,Oct 10,181,https://whichfrost.com/mi/detroit/
+Louisville,KY,640796,7a,USC00154958,"LOUISVILLE WFO, KY US",3.5,Apr 6,Nov 1,Apr 23,Oct 21,209,https://whichfrost.com/ky/louisville/
+Portland,OR,635749,8b,USC00356749,"PORTLAND KGW-TV, OR US",2.3,Feb 25,Dec 1,Mar 21,Nov 10,280,https://whichfrost.com/or/portland/
+Memphis,TN,610919,8a,USW00013893,"MEMPHIS INTL AP, TN US",3.8,Mar 16,Nov 16,Apr 4,Nov 2,244,https://whichfrost.com/tn/memphis/
+Baltimore,MD,568271,8a,USW00093784,"MD SCI CTR BALTIMORE, MD US",1.3,Mar 24,Nov 21,Apr 4,Nov 7,244,https://whichfrost.com/md/baltimore/
+Milwaukee,WI,563531,6a,USC00475474,"MT MARY COLLEGE, WI US",3.2,Apr 26,Oct 18,May 12,Oct 2,173,https://whichfrost.com/wi/milwaukee/
+Albuquerque,NM,560326,7b,USC00297461,"RIO GRANDE NATURE CTR, NM US",2.7,Apr 23,Oct 20,May 6,Oct 8,179,https://whichfrost.com/nm/albuquerque/
+Tucson,AZ,554013,9b,USW00023160,"TUCSON INTL AP, AZ US",5.2,Feb 5,Dec 9,Mar 2,Nov 21,307,https://whichfrost.com/az/tucson/
+Fresno,CA,550105,9b,USW00093193,"FRESNO YOSEMITE INTL AP, CA US",4.1,Jan 14,Dec 14,Feb 11,Nov 29,337,https://whichfrost.com/ca/fresno/
+Sacramento,CA,535798,9b,USW00023271,"SACRAMENTO 5 ESE, CA US",2.9,Jan 12,Dec 16,Feb 8,Nov 28,341,https://whichfrost.com/ca/sacramento/
+Atlanta,GA,520070,8a,USW00003888,"ATLANTA FULTON CO AP, GA US",5.8,Mar 24,Nov 8,Apr 10,Oct 27,231,https://whichfrost.com/ga/atlanta/
+Mesa,AZ,517151,9b,USC00022782,"E MESA, AZ US",4.4,Feb 1,Dec 10,Feb 28,Nov 22,312,https://whichfrost.com/az/mesa/
+Kansas City,MO,516032,6b,USW00013988,"KANSAS CITY DOWNTOWN AP, MO US",2.5,Apr 4,Nov 2,Apr 20,Oct 21,211,https://whichfrost.com/mo/kansas-city/
+Raleigh,NC,499825,8a,USC00317079,"RALEIGH STATE UNIV, NC US",4.3,Mar 28,Nov 8,Apr 12,Oct 28,229,https://whichfrost.com/nc/raleigh/
+Colorado Springs,CO,493554,6a,USW00093037,"COLORADO SPRINGS MUNI AP, CO US",5.6,May 3,Oct 8,May 15,Sep 26,158,https://whichfrost.com/co/colorado-springs/
+Omaha,NE,489265,6a,USW00094918,"OMAHA #1, NE US",6.5,Apr 16,Oct 18,May 6,Oct 2,183,https://whichfrost.com/ne/omaha/
+Miami,FL,487014,11a,USW00012888,"MIAMI KENDALL TAMIAMI EXEC AP, FL US",16.5,,,,,365,https://whichfrost.com/fl/miami/
+Virginia Beach,VA,454808,8b,USW00013769,"OCEANA NAS, VA US",2.6,Mar 29,Nov 12,Apr 11,Nov 1,230,https://whichfrost.com/va/virginia-beach/
+Long Beach,CA,450901,10b,USW00023129,"LONG BEACH DAUGHERTY FLD, CA US",2.5,,,,,365,https://whichfrost.com/ca/long-beach/
+Oakland,CA,443554,10a,USC00046336,"OAKLAND MUSEUM, CA US",2.9,,,,,365,https://whichfrost.com/ca/oakland/
+Minneapolis,MN,428579,5a,USC00214884,"LOWER ST ANTHONY FALLS, MN US",1.5,Apr 23,Oct 16,May 7,Oct 2,175,https://whichfrost.com/mn/minneapolis/
+Bakersfield,CA,417468,9b,USC00040444,"BAKERSFIELD 5 NW, CA US",4.6,Jan 31,Dec 8,Feb 27,Nov 23,312,https://whichfrost.com/ca/bakersfield/
+Tulsa,OK,415154,7b,USW00013968,"TULSA INTL AP, OK US",5.0,Mar 31,Nov 4,Apr 15,Oct 20,220,https://whichfrost.com/ok/tulsa/
+Tampa,FL,414547,10a,USW00012842,"TAMPA INTL AP, FL US",3.7,Jan 20,Jan 12,Feb 10,Dec 23,365,https://whichfrost.com/fl/tampa/
+Arlington,TX,403672,8b,USW00053907,"ARLINGTON MUNI AP, TX US",3.1,Mar 9,Nov 21,Mar 28,Nov 3,256,https://whichfrost.com/tx/arlington/
+Aurora,CO,403130,6a,USC00051547,"CHERRY CREEK DAM, CO US",8.3,May 7,Oct 8,May 21,Sep 25,152,https://whichfrost.com/co/aurora/
+Wichita,KS,400991,7a,USW00003928,"WICHITA, KS US",5.8,Apr 11,Oct 29,Apr 26,Oct 15,199,https://whichfrost.com/ks/wichita/
+Cleveland,OH,365379,7a,USW00004853,"CLEVELAND BURKE AP, OH US",2.7,Apr 8,Nov 12,Apr 20,Nov 1,217,https://whichfrost.com/oh/cleveland/
+New Orleans,LA,362701,9b,USW00053917,"NEW ORLEANS LAKEFRONT AP, LA US",5.7,Jan 22,Jan 5,Feb 23,Dec 13,348,https://whichfrost.com/la/new-orleans/
+Henderson,NV,350039,9b,USW00023169,"LAS VEGAS MCCARRAN AP, NV US",8.8,Jan 20,Dec 15,Feb 14,Nov 28,333,https://whichfrost.com/nv/henderson/
+Anaheim,CA,344561,10a,USC00040192,"ANAHEIM, CA US",4.9,,,,,365,https://whichfrost.com/ca/anaheim/
+Orlando,FL,334854,10a,USW00012815,"ORLANDO INTL AP, FL US",4.6,Jan 25,Jan 10,Feb 26,Dec 18,355,https://whichfrost.com/fl/orlando/
+Lexington,KY,329437,7a,USW00093820,"LEXINGTON BLUEGRASS AP, KY US",8.0,Apr 13,Oct 28,May 1,Oct 16,196,https://whichfrost.com/ky/lexington/
+Stockton,CA,324975,9b,USC00048560,"STOCKTON FIRE STN 4, CA US",1.7,Feb 5,Dec 8,Mar 11,Nov 17,305,https://whichfrost.com/ca/stockton/
+Riverside,CA,323757,10a,USC00047470,"RIVERSIDE FIRE STN 3, CA US",0.9,Jan 9,Dec 25,Feb 25,Dec 1,353,https://whichfrost.com/ca/riverside/
+Irvine,CA,318683,10a,USC00049087,"TUSTIN IRVINE RCH, CA US",1.9,Jan 5,Dec 25,Feb 2,Dec 3,365,https://whichfrost.com/ca/irvine/
+Corpus Christi,TX,317317,10a,USC00417176,"PORT ARANSAS 11 SSW, TX US",3.9,Jan 22,Jan 4,Mar 3,Dec 6,362,https://whichfrost.com/tx/corpus-christi/
+Newark,NJ,317303,7b,USC00283704,"HARRISON, NJ US",2.0,Apr 4,Nov 6,Apr 16,Oct 25,216,https://whichfrost.com/nj/newark/
+Santa Ana,CA,316184,10b,USC00047888,"SANTA ANA FIRE STN, CA US",1.1,,,,,365,https://whichfrost.com/ca/santa-ana/
+Cincinnati,OH,314915,6b,USW00093812,"CINCINNATI LUNKEN AP, OH US",5.3,Apr 16,Oct 25,May 3,Oct 12,190,https://whichfrost.com/oh/cincinnati/
+Pittsburgh,PA,307668,6b,USW00014762,"PITTSBURGH ALLEGHENY CO AP, PA US",6.5,Apr 18,Oct 28,May 6,Oct 14,193,https://whichfrost.com/pa/pittsburgh/
+St. Paul,MN,307465,5a,USW00014927,"ST PAUL DOWNTOWN AP, MN US",2.6,Apr 24,Oct 16,May 10,Oct 2,174,https://whichfrost.com/mn/st-paul/
+Greensboro,NC,307381,8a,USC00313625,"GREENSBORO WTP, NC US",1.3,Apr 1,Nov 4,Apr 14,Oct 23,217,https://whichfrost.com/nc/greensboro/
+Jersey City,NJ,302824,7b,USC00283704,"HARRISON, NJ US",5.2,Apr 4,Nov 6,Apr 16,Oct 25,216,https://whichfrost.com/nj/jersey-city/
+Durham,NC,301870,8a,USC00312515,"DURHAM, NC US",5.7,Apr 2,Nov 4,Apr 18,Oct 24,217,https://whichfrost.com/nc/durham/
+Lincoln,NE,300619,6a,USW00014939,"LINCOLN MUNI AP, NE US",4.7,Apr 24,Oct 13,May 7,Sep 29,171,https://whichfrost.com/ne/lincoln/
+North Las Vegas,NV,294034,9a,USC00265705,"N LAS VEGAS, NV US",4.1,Feb 1,Dec 8,Feb 24,Nov 23,311,https://whichfrost.com/nv/north-las-vegas/
+Plano,TX,293286,8b,USC00417588,"RICHARDSON, TX US",3.8,Mar 7,Nov 21,Mar 29,Nov 2,259,https://whichfrost.com/tx/plano/
+Anchorage,AK,289600,5a,USC00502642,"EAGLE RVR NATURE CTR, AK US",4.2,May 16,Sep 20,Jun 9,Sep 4,125,https://whichfrost.com/ak/anchorage/
+Gilbert,AZ,288790,9b,USC00021514,"CHANDLER HEIGHTS, AZ US",8.0,Feb 1,Dec 11,Feb 27,Nov 23,315,https://whichfrost.com/az/gilbert/
+Madison,WI,285300,5a,USC00470273,"UW ARBORETUM - MADISON, WI US",3.2,May 1,Oct 9,May 17,Sep 26,161,https://whichfrost.com/wi/madison/
+Reno,NV,281714,7b,USC00266791,"RENO WFO, NV US",3.2,Apr 28,Oct 27,May 19,Oct 10,182,https://whichfrost.com/nv/reno/
+Chandler,AZ,281231,9b,USC00028499,"TEMPE ASU, AZ US",10.7,Feb 13,Dec 5,Mar 9,Nov 18,298,https://whichfrost.com/az/chandler/
+St. Louis,MO,279695,7a,USC00237452,"ST LOUIS SCI CTR, MO US",1.5,Apr 1,Nov 4,Apr 18,Oct 24,218,https://whichfrost.com/mo/st-louis/
+Chula Vista,CA,278546,10b,USC00041758,"CHULA VISTA, CA US",4.2,,,,,365,https://whichfrost.com/ca/chula-vista/
+Buffalo,NY,276617,6b,USW00014733,"BUFFALO, NY US",7.3,Apr 24,Oct 26,May 9,Oct 10,183,https://whichfrost.com/ny/buffalo/
+Fort Wayne,IN,273203,6a,USW00014827,"FT WAYNE INTL AP, IN US",8.8,Apr 24,Oct 21,May 10,Oct 8,178,https://whichfrost.com/in/fort-wayne/
+Lubbock,TX,272086,7b,USC00415409,"LUBBOCK WFO, TX US",2.4,Mar 24,Nov 11,Apr 15,Oct 28,233,https://whichfrost.com/tx/lubbock/
+St. Petersburg,FL,267102,10b,USC00087886,"ST PETERSBURG, FL US",1.1,Jan 17,Jan 15,Feb 5,Dec 23,365,https://whichfrost.com/fl/st-petersburg/
+Toledo,OH,265638,6b,USW00004848,"TOLEDO METCALF FLD, OH US",8.9,Apr 20,Oct 27,May 7,Oct 14,188,https://whichfrost.com/oh/toledo/
+Laredo,TX,261260,9b,USC00415060,"LAREDO 2, TX US",0.8,Jan 25,Dec 17,Feb 25,Nov 23,329,https://whichfrost.com/tx/laredo/
+Port St. Lucie,FL,258575,10a,USC00086092,"NETTLES IS, FL US",10.3,,,,,365,https://whichfrost.com/fl/port-st-lucie/
+Glendale,AZ,258143,9b,USC00029634,"YOUNGTOWN, AZ US",7.7,Jan 20,Dec 15,Feb 18,Nov 28,331,https://whichfrost.com/az/glendale/
+Irving,TX,258060,8b,USW00003927,"DALLAS FT WORTH AP, TX US",4.0,Mar 8,Nov 24,Mar 26,Nov 6,262,https://whichfrost.com/tx/irving/
+Winston-Salem,NC,255769,8a,USW00093807,"WINSTON SALEM RYNLDS AP, NC US",3.0,Mar 26,Nov 9,Apr 11,Oct 28,228,https://whichfrost.com/nc/winston-salem/
+Chesapeake,VA,254997,8a,USW00013762,"FENTRESS NAAS, VA US",9.3,Mar 23,Nov 18,Apr 7,Nov 4,240,https://whichfrost.com/va/chesapeake/
+Garland,TX,250431,8b,USC00417588,"RICHARDSON, TX US",8.8,Mar 7,Nov 21,Mar 29,Nov 2,259,https://whichfrost.com/tx/garland/
+Scottsdale,AZ,246170,10a,USC00026603,"PINNACLE PEAK, AZ US",3.0,Jan 27,Dec 21,Mar 5,Nov 28,330,https://whichfrost.com/az/scottsdale/
+Boise,ID,237963,7a,USW00024131,"BOISE AIR TERMINAL, ID US",2.3,Apr 24,Oct 21,May 9,Oct 5,179,https://whichfrost.com/id/boise/
+Hialeah,FL,235388,11a,USC00084050,"HOLLYWOOD, FL US",15.1,,,,,365,https://whichfrost.com/fl/hialeah/
+Frisco,TX,235208,8b,USC00417588,"RICHARDSON, TX US",11.9,Mar 7,Nov 21,Mar 29,Nov 2,259,https://whichfrost.com/tx/frisco/
+Richmond,VA,233655,7b,USW00013740,"RICHMOND INTL AP, VA US",8.7,Apr 3,Nov 4,Apr 18,Oct 23,215,https://whichfrost.com/va/richmond/
+Cape Coral,FL,233025,10b,USW00012835,"FT MYERS PAGE FLD AP, FL US",9.3,Jan 16,Jan 13,Feb 2,Dec 31,365,https://whichfrost.com/fl/cape-coral/
+Norfolk,VA,231105,8b,USW00013750,"NORFOLK NAS, VA US",2.8,Mar 16,Nov 26,Apr 1,Nov 8,255,https://whichfrost.com/va/norfolk/
+Spokane,WA,230609,7a,USW00094176,"SPOKANE FELTS FLD, WA US",5.3,Apr 26,Oct 15,May 10,Sep 30,170,https://whichfrost.com/wa/spokane/
+Huntsville,AL,230402,8a,USW00003856,"HUNTSVILLE INTL AP, AL US",7.2,Mar 24,Nov 8,Apr 8,Oct 27,229,https://whichfrost.com/al/huntsville/
+Santa Clarita,CA,229159,10a,USC00046161,"NEWHALL 5NW, CA US",5.6,Jan 8,Jan 1,Mar 10,Nov 30,365,https://whichfrost.com/ca/santa-clarita/
+Tacoma,WA,228202,8b,USC00458278,"TACOMA #1, WA US",2.3,Mar 8,Nov 14,Mar 31,Oct 30,250,https://whichfrost.com/wa/tacoma/
+Fremont,CA,228192,10a,USC00046144,"NEWARK, CA US",5.2,Jan 1,Dec 27,Jan 22,Dec 9,365,https://whichfrost.com/ca/fremont/
+McKinney,TX,227526,8b,USC00415766,"MCKINNEY  MUNICIPAL AIRPORT, TX US",4.3,Mar 17,Nov 15,Apr 5,Oct 27,241,https://whichfrost.com/tx/mckinney/
+San Bernardino,CA,224775,10a,USC00047306,"REDLANDS, CA US",9.2,Jan 27,Dec 19,Feb 28,Dec 1,329,https://whichfrost.com/ca/san-bernardino/
+Baton Rouge,LA,220907,9a,USC00165620,"LSU BEN-HUR FARM, LA US",5.6,Feb 28,Nov 26,Mar 21,Nov 6,272,https://whichfrost.com/la/baton-rouge/
+Modesto,CA,220592,9b,USW00023258,"MODESTO CITY CO AP, CA US",3.0,Jan 31,Dec 5,Feb 25,Nov 20,312,https://whichfrost.com/ca/modesto/
+Fontana,CA,218455,10a,USW00003102,"ONTARIO INTL AP, CA US",8.7,Jan 4,Dec 30,Feb 7,Dec 11,365,https://whichfrost.com/ca/fontana/
+Salt Lake City,UT,217783,7b,USC00427606,"SALT LAKE TRIAD CTR, UT US",1.9,Mar 31,Nov 8,Apr 19,Oct 23,224,https://whichfrost.com/ut/salt-lake-city/
+Moreno Valley,CA,213919,9b,USC00047306,"REDLANDS, CA US",7.9,Jan 27,Dec 19,Feb 28,Dec 1,329,https://whichfrost.com/ca/moreno-valley/
+Des Moines,IA,213096,5b,USW00014933,"DES MOINES INTL AP, IA US",3.5,Apr 18,Oct 20,May 2,Oct 4,184,https://whichfrost.com/ia/des-moines/
+Worcester,MA,211286,6a,USW00094746,"WORCESTER RGNL AP, MA US",3.3,Apr 23,Oct 21,May 5,Oct 6,181,https://whichfrost.com/ma/worcester/
+Yonkers,NY,211040,7b,USC00302129,"DOBBS FERRY-ARDSLEY, NY US",4.6,Apr 20,Oct 26,May 6,Oct 10,189,https://whichfrost.com/ny/yonkers/
+Fayetteville,NC,209496,8a,USC00313017,"FAYETTEVILLE (PWC), NC US",6.7,Mar 30,Nov 10,Apr 16,Oct 28,227,https://whichfrost.com/nc/fayetteville/
+Sioux Falls,SD,209289,5a,USC00397666,"SIOUX FALLS WFO AP, SD US",3.3,Apr 26,Oct 13,May 9,Sep 28,169,https://whichfrost.com/sd/sioux-falls/
+Grand Prairie,TX,207331,8b,USC00414597,"JOE POOL LAKE, TX US",4.1,Mar 20,Nov 13,Apr 8,Oct 27,236,https://whichfrost.com/tx/grand-prairie/
+Rochester,NY,207282,6b,USW00014768,"ROCHESTER GTR INTL AP, NY US",4.8,Apr 24,Oct 25,May 8,Oct 8,181,https://whichfrost.com/ny/rochester/
+Tallahassee,FL,205089,9a,USW00093805,"TALLAHASSEE, FL US",6.0,Mar 11,Nov 21,Mar 30,Nov 3,255,https://whichfrost.com/fl/tallahassee/
+Little Rock,AR,204774,8a,USW00013963,"LITTLE ROCK AP ADAMS FLD, AR US",6.8,Mar 21,Nov 10,Apr 6,Oct 29,234,https://whichfrost.com/ar/little-rock/
+Amarillo,TX,203729,7a,USC00410213,"AMARILLO 7ENE, TX US",7.4,Apr 15,Oct 29,Apr 29,Oct 16,196,https://whichfrost.com/tx/amarillo/
+Overland Park,KS,202893,6b,USC00145972,"OLATHE 3E, KS US",3.8,Apr 10,Oct 29,Apr 24,Oct 13,202,https://whichfrost.com/ks/overland-park/
+Columbus,GA,201830,8b,USC00092159,"COLUMBUS #2, GA US",3.7,Mar 21,Nov 11,Apr 9,Oct 31,238,https://whichfrost.com/ga/columbus/
+Augusta,GA,201737,8b,USW00003820,"AUGUSTA BUSH FLD AP, GA US",6.4,Mar 23,Nov 9,Apr 9,Oct 28,232,https://whichfrost.com/ga/augusta/
+Mobile,AL,201367,9a,USW00013838,"MOBILE DWTN AP, AL US",3.7,Feb 21,Dec 6,Mar 15,Nov 15,292,https://whichfrost.com/al/mobile/
+Oxnard,CA,200616,10b,USW00093110,"OXNARD VENTURA CO AP, CA US",0.1,,,,,365,https://whichfrost.com/ca/oxnard/
+Grand Rapids,MI,200117,6a,USC00202375,"E GRAND RAPIDS, MI US",2.7,May 6,Oct 10,May 23,Sep 29,157,https://whichfrost.com/mi/grand-rapids/
+Peoria,AZ,199924,9b,USC00029464,"WITTMANN 1SE, AZ US",12.4,Feb 5,Dec 11,Mar 3,Nov 20,306,https://whichfrost.com/az/peoria/
+Vancouver,WA,198992,8b,USW00094298,"VANCOUVER PEARSON AP, WA US",3.1,Mar 29,Nov 9,Apr 18,Oct 22,223,https://whichfrost.com/wa/vancouver/
+Knoxville,TN,198722,7b,USC00404946,"KNOXVILLE EXP STN, TN US",5.0,Apr 11,Oct 28,Apr 29,Oct 13,198,https://whichfrost.com/tn/knoxville/
+Birmingham,AL,196357,8a,USW00013876,"BIRMINGHAM AP, AL US",4.0,Mar 21,Nov 11,Apr 8,Oct 30,236,https://whichfrost.com/al/birmingham/
+Montgomery,AL,195818,8b,USC00015553,"MONTGOMERY 6SW, AL US",6.8,Mar 4,Nov 18,Mar 23,Nov 1,262,https://whichfrost.com/al/montgomery/
+Providence,RI,194706,7a,USW00014765,"PROVIDENCE T F GREEN AP, RI US",7.0,Apr 11,Oct 30,Apr 23,Oct 16,199,https://whichfrost.com/ri/providence/
+Huntington Beach,CA,193151,10b,USW00093184,"SANTA ANA JOHN WAYNE AP, CA US",8.0,,,,,365,https://whichfrost.com/ca/huntington-beach/
+Brownsville,TX,191967,10a,USC00419649,"WFO BROWNSVILLE, TX US",5.8,Jan 9,Jan 4,Mar 1,Dec 9,365,https://whichfrost.com/tx/brownsville/
+Chattanooga,TN,191496,8a,USW00013882,"CHATTANOOGA LOVELL AP, TN US",3.6,Mar 24,Nov 9,Apr 8,Oct 27,230,https://whichfrost.com/tn/chattanooga/
+Fort Lauderdale,FL,190641,11a,USC00083168,"FT LAUDERDALE BEACH, FL US",2.5,,,,,365,https://whichfrost.com/fl/fort-lauderdale/
+Tempe,AZ,190114,10a,USC00028499,"TEMPE ASU, AZ US",2.6,Feb 13,Dec 5,Mar 9,Nov 18,298,https://whichfrost.com/az/tempe/
+Akron,OH,189664,6b,USW00014813,"AKRON FULTON INTL AP, OH US",4.2,Apr 24,Oct 28,May 9,Oct 12,186,https://whichfrost.com/oh/akron/
+Glendale,CA,187823,10a,USC00041194,"BURBANK VALLEY PUMP PLT, CA US",5.9,Jan 2,Dec 26,Jan 31,Dec 5,364,https://whichfrost.com/ca/glendale/
+Clarksville,TN,185690,7b,USC00401790,"CLARKSVILLE WWTP, TN US",1.4,Apr 3,Nov 1,Apr 20,Oct 20,212,https://whichfrost.com/tn/clarksville/
+Ontario,CA,185285,10a,USW00003102,"ONTARIO INTL AP, CA US",1.3,Jan 4,Dec 30,Feb 7,Dec 11,365,https://whichfrost.com/ca/ontario/
+Newport News,VA,183056,8a,USW00093741,"NEWPORT NEWS INTL AP, VA US",4.2,Apr 1,Nov 9,Apr 18,Oct 31,221,https://whichfrost.com/va/newport-news/
+Elk Grove,CA,182797,9b,USW00023232,"SACRAMENTO EXECUTIVE AP, CA US",8.7,Feb 2,Dec 2,Mar 5,Nov 16,301,https://whichfrost.com/ca/elk-grove/
+Cary,NC,182659,8a,USC00310212,"APEX, NC US",2.8,Mar 27,Nov 8,Apr 10,Oct 26,227,https://whichfrost.com/nc/cary/
+Aurora,IL,180710,5b,USC00110338,"AURORA, IL US",1.5,Apr 19,Oct 23,May 4,Oct 9,185,https://whichfrost.com/il/aurora/
+Salem,OR,180406,8b,USW00024232,"SALEM MCNARY FLD, OR US",1.7,Apr 3,Nov 1,Apr 27,Oct 16,212,https://whichfrost.com/or/salem/
+Pembroke Pines,FL,179326,10b,USC00083163,"FT LAUDERDALE, FL US",10.5,,,,,365,https://whichfrost.com/fl/pembroke-pines/
+Eugene,OR,178786,8b,USW00024221,"EUGENE MAHLON SWEET AP, OR US",7.0,Apr 11,Oct 23,May 9,Oct 6,196,https://whichfrost.com/or/eugene/
+Santa Rosa,CA,177524,9a,USC00047965,"SANTA ROSA, CA US",0.8,Feb 25,Dec 1,Mar 29,Nov 10,279,https://whichfrost.com/ca/santa-rosa/
+Rancho Cucamonga,CA,176675,10a,USW00003102,"ONTARIO INTL AP, CA US",5.5,Jan 4,Dec 30,Feb 7,Dec 11,365,https://whichfrost.com/ca/rancho-cucamonga/
+Shreveport,LA,176578,8b,USW00013957,"SHREVEPORT, LA US",3.1,Mar 9,Nov 18,Mar 29,Nov 2,255,https://whichfrost.com/la/shreveport/
+Garden Grove,CA,172361,10b,USC00047888,"SANTA ANA FIRE STN, CA US",5.9,,,,,365,https://whichfrost.com/ca/garden-grove/
+Oceanside,CA,170941,10a,USW00053121,"OCEANSIDE MUNI AP, CA US",2.5,Jan 23,Dec 11,Feb 22,Nov 21,325,https://whichfrost.com/ca/oceanside/
+Fort Collins,CO,170924,5b,USC00053005,"FT COLLINS, CO US",2.2,May 2,Oct 7,May 14,Sep 24,157,https://whichfrost.com/co/fort-collins/
+Springfield,MO,170596,7a,USW00093981,"SPRINGFIELD WBO, MO US",0.6,Apr 4,Oct 27,Apr 20,Oct 15,204,https://whichfrost.com/mo/springfield/
+Murfreesboro,TN,168387,7b,USC00406371,"MURFREESBORO 5 N, TN US",5.3,Apr 9,Oct 27,Apr 26,Oct 15,202,https://whichfrost.com/tn/murfreesboro/
+Surprise,AZ,167564,9b,USC00029464,"WITTMANN 1SE, AZ US",8.4,Feb 5,Dec 11,Mar 3,Nov 20,306,https://whichfrost.com/az/surprise/
+Lancaster,CA,167426,8a,USW00003159,"LANCASTER WM J FOX FLD, CA US",3.9,Apr 3,Nov 1,Apr 23,Oct 17,211,https://whichfrost.com/ca/lancaster/
+Denton,TX,165998,8a,USC00412404,"DENTON 2 SE, TX US",2.5,Mar 13,Nov 20,Mar 31,Nov 3,251,https://whichfrost.com/tx/denton/
+Roseville,CA,163304,9b,USW00093225,"SACRAMENTO METRO AP, CA US",15.4,Feb 22,Nov 24,Apr 1,Nov 9,277,https://whichfrost.com/ca/roseville/
+Palmdale,CA,162536,8b,USC00046624,"PALMDALE, CA US",0.7,Mar 10,Nov 19,Apr 11,Nov 3,248,https://whichfrost.com/ca/palmdale/
+Corona,CA,161540,10a,USW00003179,"CHINO AP, CA US",8.8,Jan 17,Dec 19,Feb 22,Nov 27,335,https://whichfrost.com/ca/corona/
+Salinas,CA,160783,9b,USW00023233,"SALINAS MUNICIPAL AP, CA US",2.3,Jan 29,Dec 10,Mar 1,Nov 21,325,https://whichfrost.com/ca/salinas/
+Killeen,TX,160616,8b,USC00414792,"KILLEEN, TX US",2.5,Mar 14,Nov 17,Apr 4,Nov 1,247,https://whichfrost.com/tx/killeen/
+Paterson,NJ,160463,7a,USC00284887,"LITTLE FALLS, NJ US",3.9,Apr 15,Oct 28,May 1,Oct 13,195,https://whichfrost.com/nj/paterson/
+Alexandria,VA,159102,8a,USW00013743,"WASHINGTON REAGAN AP, VA US",3.3,Mar 24,Nov 18,Apr 6,Nov 5,241,https://whichfrost.com/va/alexandria/
+Hollywood,FL,159073,11a,USC00084050,"HOLLYWOOD, FL US",1.9,,,,,365,https://whichfrost.com/fl/hollywood/
+Hayward,CA,158440,10a,USW00093228,"HAYWARD AIR TERMINAL, CA US",2.0,Jan 2,Dec 25,Jan 27,Dec 6,365,https://whichfrost.com/ca/hayward/
+Charleston,SC,157665,9a,USW00013782,"CHARLESTON CITY, SC US",4.1,Feb 4,Dec 30,Mar 4,Dec 2,321,https://whichfrost.com/sc/charleston/
+Macon,GA,157056,8b,USW00003813,"MACON MIDDLE GA RGNL AP, GA US",8.9,Mar 21,Nov 10,Apr 7,Oct 29,235,https://whichfrost.com/ga/macon/
+Lakewood,CO,156868,6a,USC00054762,"LAKEWOOD, CO US",3.5,May 3,Oct 7,May 18,Sep 24,155,https://whichfrost.com/co/lakewood/
+Sunnyvale,CA,156792,10a,USW00023244,"MOFFETT FEDERAL AIRFIELD, CA US",1.8,Jan 6,Dec 23,Feb 4,Dec 3,353,https://whichfrost.com/ca/sunnyvale/
+Kansas City,KS,156752,6b,USW00013988,"KANSAS CITY DOWNTOWN AP, MO US",7.8,Apr 4,Nov 2,Apr 20,Oct 21,211,https://whichfrost.com/ks/kansas-city/
+Springfield,MA,154888,6a,USW00014775,"WESTFIELD BARNES MUNI AP, MA US",9.5,May 3,Oct 8,May 17,Sep 26,158,https://whichfrost.com/ma/springfield/
+Bellevue,WA,154377,9a,USW00094290,"SEATTLE SAND PT WSFO, WA US",7.7,Mar 8,Nov 23,Mar 29,Nov 4,259,https://whichfrost.com/wa/bellevue/
+Naperville,IL,153124,5b,USC00115097,"LISLE-MORTON ARBORETUM, IL US",6.4,Apr 28,Oct 16,May 14,Oct 1,169,https://whichfrost.com/il/naperville/
+Joliet,IL,151837,5b,USC00114530,"JOLIET BRANDON RD DAM, IL US",2.5,Apr 19,Oct 25,May 7,Oct 12,188,https://whichfrost.com/il/joliet/
+Bridgeport,CT,151599,7a,USW00094702,"BRIDGEPORT SIKORSKY MEM AP, CT US",4.0,Apr 5,Nov 6,Apr 17,Oct 25,216,https://whichfrost.com/ct/bridgeport/
+Mesquite,TX,150140,8b,USC00413133,"FERRIS, TX US",16.2,Mar 12,Nov 19,Mar 31,Nov 2,253,https://whichfrost.com/tx/mesquite/
+Pasadena,TX,149617,9b,USW00012918,"HOUSTON HOBBY AP, TX US",7.9,Jan 30,Dec 28,Mar 1,Nov 27,330,https://whichfrost.com/tx/pasadena/
+Olathe,KS,149035,6b,USC00145972,"OLATHE 3E, KS US",3.2,Apr 10,Oct 29,Apr 24,Oct 13,202,https://whichfrost.com/ks/olathe/
+Escondido,CA,148847,10a,USC00042863,"ESCONDIDO #2, CA US",1.2,Jan 2,Dec 30,Feb 4,Dec 8,365,https://whichfrost.com/ca/escondido/
+Savannah,GA,148808,9a,USW00003822,"SAVANNAH INTL AP, GA US",7.8,Mar 2,Nov 30,Mar 25,Nov 11,270,https://whichfrost.com/ga/savannah/
+McAllen,TX,148782,10a,USC00415701,"MCALLEN, TX US",2.3,Jan 9,Jan 1,Feb 12,Dec 8,365,https://whichfrost.com/tx/mcallen/
+Gainesville,FL,148720,9a,USW00012816,"GAINESVILLE RGNL AP, FL US",4.4,Mar 3,Dec 2,Mar 23,Nov 12,277,https://whichfrost.com/fl/gainesville/
+Pomona,CA,147966,10a,USC00047050,"POMONA/FAIRPLEX, CA US",1.6,Jan 8,Dec 28,Feb 18,Dec 5,354,https://whichfrost.com/ca/pomona/
+Rockford,IL,147486,5b,USW00094822,"ROCKFORD GTR ROCKFORD AP, IL US",4.8,Apr 24,Oct 17,May 8,Oct 2,174,https://whichfrost.com/il/rockford/
+Thornton,CO,146689,6a,USC00055984,"NORTHGLENN, CO US",4.1,May 2,Oct 11,May 14,Sep 26,160,https://whichfrost.com/co/thornton/
+Waco,TX,146608,8b,USC00419417,"WACO DAM, TX US",3.3,Mar 9,Nov 20,Apr 4,Nov 2,256,https://whichfrost.com/tx/waco/
+Visalia,CA,146271,9b,USC00049367,"VISALIA, CA US",1.6,Jan 23,Dec 13,Feb 27,Nov 27,328,https://whichfrost.com/ca/visalia/
+Syracuse,NY,146097,6a,USW00014771,"SYRACUSE HANCOCK INTL AP, NY US",5.2,Apr 29,Oct 19,May 13,Oct 2,173,https://whichfrost.com/ny/syracuse/
+Columbia,SC,144788,8b,USC00387666,"SANDHILL RSCH - ELGIN, SC US",6.6,Mar 22,Nov 15,Apr 10,Nov 1,239,https://whichfrost.com/sc/columbia/
+Midland,TX,143687,8b,USC00415891,"MIDLAND 4 ENE, TX US",5.2,Mar 26,Nov 9,Apr 15,Oct 25,226,https://whichfrost.com/tx/midland/
+Miramar,FL,143242,11a,USC00083163,"FT LAUDERDALE, FL US",12.4,,,,,365,https://whichfrost.com/fl/miramar/
+Palm Bay,FL,142023,10a,USC00086761,"PALM BAY, FL US",3.0,Jan 30,Jan 11,Mar 1,Dec 21,343,https://whichfrost.com/fl/palm-bay/
+Jackson,MS,141449,8b,USW00013927,"JACKSON HAWKINS FLD, MS US",1.5,Mar 6,Nov 19,Mar 24,Nov 4,258,https://whichfrost.com/ms/jackson/
+Coral Springs,FL,140808,10b,USC00081858,"CORAL SPRINGS, FL US",1.0,,,,,365,https://whichfrost.com/fl/coral-springs/
+Victorville,CA,140721,8b,USC00049325,"VICTORVILLE, CA US",3.5,Mar 18,Nov 11,Apr 12,Oct 27,233,https://whichfrost.com/ca/victorville/
+Elizabeth,NJ,140413,7b,USW00014734,"NEWARK INTL AP, NJ US",1.7,Apr 2,Nov 10,Apr 15,Oct 28,222,https://whichfrost.com/nj/elizabeth/
+Fullerton,CA,140054,10b,USW00003166,"FULLERTON MUNI AP, CA US",3.1,,,,,365,https://whichfrost.com/ca/fullerton/
+Meridian,ID,139740,7a,USW00024131,"BOISE AIR TERMINAL, ID US",8.6,Apr 24,Oct 21,May 9,Oct 5,179,https://whichfrost.com/id/meridian/
+Torrance,CA,139576,10b,USC00047326,"REDONDO BEACH, CA US",1.1,,,,,365,https://whichfrost.com/ca/torrance/
+Stamford,CT,139134,7a,USC00067970,"STAMFORD 5 N, CT US",3.1,Apr 17,Oct 23,May 2,Oct 8,188,https://whichfrost.com/ct/stamford/
+West Valley City,UT,138144,7b,USW00024127,"SALT LAKE CITY INTL AP, UT US",6.6,Apr 8,Oct 31,Apr 30,Oct 17,204,https://whichfrost.com/ut/west-valley-city/
+Orange,CA,137941,10b,USC00047888,"SANTA ANA FIRE STN, CA US",3.0,,,,,365,https://whichfrost.com/ca/orange/
+Cedar Rapids,IA,137904,5b,USW00014990,"CEDAR RAPIDS MUNI AP, IA US",5.9,Apr 27,Oct 11,May 11,Sep 25,165,https://whichfrost.com/ia/cedar-rapids/
+Warren,MI,137686,6b,USW00014822,"DETROIT CITY AP, MI US",5.8,Apr 21,Oct 31,May 6,Oct 17,190,https://whichfrost.com/mi/warren/
+Hampton,VA,137596,8b,USW00013702,"LANGLEY AFB, VA US",3.8,Mar 24,Nov 15,Apr 6,Nov 3,238,https://whichfrost.com/va/hampton/
+New Haven,CT,137562,7a,USW00014758,"NEW HAVEN TWEED AP, CT US",3.8,Apr 17,Oct 27,May 1,Oct 11,193,https://whichfrost.com/ct/new-haven/
+Pasadena,CA,137195,10a,USC00046719,"PASADENA, CA US",0.9,Jan 8,Jan 7,Feb 17,Dec 20,365,https://whichfrost.com/ca/pasadena/
+Kent,WA,136588,8b,USC00454169,"KENT, WA US",2.5,Mar 20,Nov 10,Apr 8,Oct 26,233,https://whichfrost.com/wa/kent/
+Dayton,OH,136346,6b,USC00332067,"DAYTON MCD, OH US",1.5,Apr 18,Oct 25,May 5,Oct 13,189,https://whichfrost.com/oh/dayton/
+Fargo,ND,136285,4a,USC00322860,"FARGO 3S, ND US",2.9,May 4,Oct 2,May 18,Sep 22,151,https://whichfrost.com/nd/fargo/
+Lewisville,TX,135983,8b,USC00413691,"GRAPEVINE DAM, TX US",8.3,Mar 14,Nov 17,Apr 3,Nov 2,249,https://whichfrost.com/tx/lewisville/
+Carrollton,TX,135456,8b,USC00417588,"RICHARDSON, TX US",9.1,Mar 7,Nov 21,Mar 29,Nov 2,259,https://whichfrost.com/tx/carrollton/
+Round Rock,TX,135359,9a,USC00410433,"AUSTIN GREAT HILLS, TX US",9.9,Mar 11,Nov 20,Mar 29,Nov 3,254,https://whichfrost.com/tx/round-rock/
+Sterling Heights,MI,134342,6b,USW00014804,"MT CLEMENS ANG BASE, MI US",10.9,Apr 30,Oct 24,May 15,Oct 7,174,https://whichfrost.com/mi/sterling-heights/
+Santa Clara,CA,133132,9b,USW00023293,"SAN JOSE, CA US",2.4,Jan 12,Dec 22,Feb 14,Dec 1,347,https://whichfrost.com/ca/santa-clara/
+Norman,OK,131010,7b,USC00346386,"NORMAN 3SSE, OK US",6.7,Apr 3,Nov 3,Apr 18,Oct 21,212,https://whichfrost.com/ok/norman/
+Columbia,MO,130900,6b,USC00231801,"COLUMBIA U OF M, MO US",0.5,Apr 5,Oct 31,Apr 21,Oct 17,207,https://whichfrost.com/mo/columbia/
+Abilene,TX,130501,8a,USW00013962,"ABILENE RGNL AP, TX US",4.5,Mar 20,Nov 10,Apr 10,Oct 28,236,https://whichfrost.com/tx/abilene/
+Pearland,TX,129620,9b,USW00012975,"HOUSTON CLOVER FLD, TX US",5.5,Jan 31,Dec 27,Mar 5,Nov 28,328,https://whichfrost.com/tx/pearland/
+Athens,GA,128691,8b,USW00013873,"ATHENS BEN EPPS AP, GA US",2.4,Mar 23,Nov 10,Apr 10,Oct 28,232,https://whichfrost.com/ga/athens/
+College Station,TX,128023,9a,USW00003904,"COLLEGE STN, TX US",4.1,Feb 27,Nov 30,Mar 18,Nov 10,278,https://whichfrost.com/tx/college-station/
+Clovis,CA,127993,9b,USW00093193,"FRESNO YOSEMITE INTL AP, CA US",3.9,Jan 14,Dec 14,Feb 11,Nov 29,337,https://whichfrost.com/ca/clovis/
+West Palm Beach,FL,127744,10b,USW00012844,"WEST PALM BEACH INTL AP, FL US",4.5,,,,,365,https://whichfrost.com/fl/west-palm-beach/
+Allentown,PA,127138,7a,USW00014737,"ALLENTOWN INTL AP, PA US",4.2,Apr 20,Oct 24,May 6,Oct 8,184,https://whichfrost.com/pa/allentown/
+North Charleston,SC,126005,9a,USW00013880,"CHARLESTON INTL AP, SC US",2.0,Mar 7,Nov 27,Mar 27,Nov 8,266,https://whichfrost.com/sc/north-charleston/
+Simi Valley,CA,125778,10a,USC00049785,"WOODLAND HILLS PIERCE COLLEGE, CA US",11.5,Jan 24,Dec 15,Mar 5,Nov 27,329,https://whichfrost.com/ca/simi-valley/
+Topeka,KS,125467,6b,USC00148171,"TOPEKA - NWS, KS US",4.4,Apr 16,Oct 22,Apr 27,Oct 6,189,https://whichfrost.com/ks/topeka/
+Wilmington,NC,125284,8b,USW00013748,"WILMINGTON INTL AP, NC US",4.1,Mar 19,Nov 20,Apr 4,Nov 5,247,https://whichfrost.com/nc/wilmington/
+Lakeland,FL,124990,9b,USC00084802,"LAKELAND 2, FL US",5.7,Jan 26,Jan 9,Feb 21,Dec 20,349,https://whichfrost.com/fl/lakeland/
+Thousand Oaks,CA,124229,10a,USW00023136,"CAMARILLO AP, CA US",12.1,Dec 31,Dec 28,Feb 2,Dec 7,365,https://whichfrost.com/ca/thousand-oaks/
+Concord,CA,124016,9b,USW00023254,"CONCORD BUCHANAN FLD, CA US",3.2,Jan 9,Dec 14,Feb 12,Nov 28,343,https://whichfrost.com/ca/concord/
+Rochester,MN,123624,4b,USW00014925,"ROCHESTER INTL AP, MN US",7.6,Apr 30,Oct 6,May 13,Sep 22,159,https://whichfrost.com/mn/rochester/
+Vallejo,CA,123475,9b,USC00049219,"VALLEJO, CA US",4.1,Jan 17,Dec 27,Mar 4,Dec 4,346,https://whichfrost.com/ca/vallejo/
+Ann Arbor,MI,122925,6a,USC00200228,"ANN ARBOR SE, MI US",3.1,May 5,Oct 10,May 20,Sep 28,157,https://whichfrost.com/mi/ann-arbor/
+Broken Arrow,OK,122756,7b,USC00340782,"BIXBY, OK US",6.8,Apr 1,Nov 1,Apr 20,Oct 16,212,https://whichfrost.com/ok/broken-arrow/
+Fairfield,CA,122646,9b,USC00042934,"FAIRFIELD, CA US",2.1,Jan 15,Dec 14,Feb 16,Nov 29,336,https://whichfrost.com/ca/fairfield/
+Lafayette,LA,122280,9a,USC00165021,"LAFAYETTE, LA US",2.4,Feb 26,Nov 28,Mar 20,Nov 7,279,https://whichfrost.com/la/lafayette/
+Hartford,CT,122129,6b,USW00014752,"HARTFORD BRAINARD FLD, CT US",2.6,Apr 17,Oct 26,May 1,Oct 12,191,https://whichfrost.com/ct/hartford/
+Arvada,CO,121873,6a,USC00058995,"WHEAT RIDGE 2, CO US",4.4,May 5,Oct 5,May 18,Sep 20,151,https://whichfrost.com/co/arvada/
+Berkeley,CA,121749,10a,USC00040693,"BERKELEY, CA US",2.2,Jan 3,Jan 1,Feb 14,Dec 10,365,https://whichfrost.com/ca/berkeley/
+Independence,MO,121629,6b,USC00234154,"INDEPENDENCE, MO US",2.3,Apr 10,Oct 27,Apr 26,Oct 14,198,https://whichfrost.com/mo/independence/
+Billings,MT,121483,5a,USW00024033,"BILLINGS LOGAN INTL AP, MT US",1.4,May 4,Oct 7,May 18,Sep 26,156,https://whichfrost.com/mt/billings/
+Cambridge,MA,121186,6b,USC00193890,"JAMAICA PLAIN, MA US",5.0,Apr 19,Oct 23,May 3,Oct 8,185,https://whichfrost.com/ma/cambridge/
+Lowell,MA,120418,6b,USC00194313,"LOWELL, MA US",2.2,Apr 30,Oct 10,May 10,Sep 30,164,https://whichfrost.com/ma/lowell/
+Odessa,TX,119748,8b,USC00416502,"ODESSA, TX US",0.8,Mar 15,Nov 16,Apr 9,Nov 1,243,https://whichfrost.com/tx/odessa/
+High Point,NC,118601,8a,USC00314063,"HIGH PT, NC US",2.0,Mar 30,Nov 5,Apr 15,Oct 21,220,https://whichfrost.com/nc/high-point/
+League City,TX,118456,9b,USC00414333,"HOUSTON NWSO, TX US",2.0,Jan 31,Dec 14,Mar 5,Nov 19,317,https://whichfrost.com/tx/league-city/
+Antioch,CA,118453,9b,USC00040232,"ANTIOCH PUMPING PLT #3, CA US",2.4,Jan 12,Dec 19,Feb 1,Nov 29,343,https://whichfrost.com/ca/antioch/
+Richardson,TX,118221,8b,USC00417588,"RICHARDSON, TX US",2.6,Mar 7,Nov 21,Mar 29,Nov 2,259,https://whichfrost.com/tx/richardson/
+Goodyear,AZ,118186,9b,USC00024829,"LAVEEN 3 SSE, AZ US",13.9,Jan 14,Dec 22,Feb 12,Dec 1,343,https://whichfrost.com/az/goodyear/
+Pompano Beach,FL,118104,11a,USW00012885,"FT LAUDERDALE EXECUTIVE AP, FL US",3.8,,,,,365,https://whichfrost.com/fl/pompano-beach/
+Nampa,ID,117350,7a,USC00106305,"NAMPA SUGAR FACTORY, ID US",1.4,Apr 29,Oct 13,May 18,Sep 29,164,https://whichfrost.com/id/nampa/
+Menifee,CA,117041,9b,USC00042805,"ELSINORE, CA US",9.3,Jan 28,Dec 18,Feb 27,Dec 1,329,https://whichfrost.com/ca/menifee/
+Las Cruces,NM,116998,8b,USC00298535,"STATE UNIV, NM US",3.5,Mar 12,Nov 13,Apr 2,Oct 30,241,https://whichfrost.com/nm/las-cruces/
+Clearwater,FL,116811,10a,USW00012873,"ST PETERSBURG INTL AP, FL US",7.0,Jan 17,Jan 14,Feb 6,Dec 27,365,https://whichfrost.com/fl/clearwater/
+West Jordan,UT,116688,7b,USC00422235,"DRAPER-POINT OF MTN, UT US",9.6,Apr 18,Oct 22,May 6,Oct 7,185,https://whichfrost.com/ut/west-jordan/
+New Braunfels,TX,116477,9a,USC00416276,"NEW BRAUNFELS, TX US",4.0,Mar 8,Nov 18,Apr 1,Nov 2,253,https://whichfrost.com/tx/new-braunfels/
+Manchester,NH,116386,6a,USC00275211,"MASSABESIC LAKE, NH US",2.6,Apr 30,Oct 11,May 14,Sep 30,164,https://whichfrost.com/nh/manchester/
+Miami Gardens,FL,116173,11a,USC00084050,"HOLLYWOOD, FL US",8.7,,,,,365,https://whichfrost.com/fl/miami-gardens/
+Waterbury,CT,115908,6b,USW00054788,"MERIDEN MARKHAM MUNI AP, CT US",11.3,Apr 26,Oct 16,May 9,Oct 4,175,https://whichfrost.com/ct/waterbury/
+Provo,UT,115479,7a,USC00427064,"PROVO BYU, UT US",0.3,Apr 18,Oct 21,May 5,Oct 7,185,https://whichfrost.com/ut/provo/
+Evansville,IN,115395,7a,USC00122731,"EVANSVILLE MUSEUM, IN US",2.6,Mar 29,Nov 10,Apr 11,Oct 27,225,https://whichfrost.com/in/evansville/
+Richmond,CA,115353,10a,USC00047414,"RICHMOND, CA US",2.5,Jan 4,Jan 2,Jan 26,Dec 11,365,https://whichfrost.com/ca/richmond/
+Westminster,CO,115302,6a,USC00055984,"NORTHGLENN, CO US",2.9,May 2,Oct 11,May 14,Sep 26,160,https://whichfrost.com/co/westminster/
+Elgin,IL,114701,5b,USC00112736,"ELGIN, IL US",2.6,Apr 26,Oct 18,May 12,Oct 3,174,https://whichfrost.com/il/elgin/
+Conroe,TX,114581,9a,USC00411956,"CONROE, TX US",0.1,Feb 24,Dec 2,Mar 17,Nov 11,285,https://whichfrost.com/tx/conroe/
+Greeley,CO,114363,5b,USC00053553,"GREELEY UNC, CO US",4.0,May 2,Oct 8,May 14,Sep 26,159,https://whichfrost.com/co/greeley/
+Lansing,MI,114336,6a,USW00014836,"LANSING CAPITAL CITY AP, MI US",4.6,May 1,Oct 13,May 18,Sep 29,162,https://whichfrost.com/mi/lansing/
+Buckeye,AZ,114334,9b,USC00024977,"LITCHFIELD PARK, AZ US",16.7,Jan 7,Dec 24,Feb 5,Dec 6,351,https://whichfrost.com/az/buckeye/
+Tuscaloosa,AL,114288,8b,USW00073801,"NORTHPORT 2 S, AL US",3.9,Mar 18,Nov 10,Apr 4,Oct 29,239,https://whichfrost.com/al/tuscaloosa/
+Allen,TX,113746,8b,USW00053914,"MCKINNEY MUNI AP, TX US",6.8,Mar 18,Nov 11,Apr 7,Oct 27,239,https://whichfrost.com/tx/allen/
+Carlsbad,CA,113575,10b,USW00003177,"CARLSBAD PALOMAR AP, CA US",0.3,,,,,365,https://whichfrost.com/ca/carlsbad/
+Everett,WA,113011,8b,USC00452675,"EVERETT, WA US",0.7,Mar 24,Nov 2,Apr 11,Oct 16,223,https://whichfrost.com/wa/everett/
+Springfield,IL,112949,6a,USC00118186,"SPRINGFIELD #2, IL US",1.8,Apr 15,Oct 22,Apr 30,Oct 9,188,https://whichfrost.com/il/springfield/
+Beaumont,TX,112893,9b,USC00410611,"BEAUMONT CITY, TX US",2.9,Feb 14,Dec 4,Mar 11,Nov 13,299,https://whichfrost.com/tx/beaumont/
+Murrieta,CA,112539,9b,USW00053151,"FALLBROOK 5 NE, CA US",9.3,Feb 2,Jan 30,Feb 24,Dec 23,365,https://whichfrost.com/ca/murrieta/
+Rio Rancho,NM,112524,7b,USC00297481,"RIO RANCHO #2, NM US",4.3,Apr 8,Nov 1,Apr 28,Oct 20,203,https://whichfrost.com/nm/rio-rancho/
+Temecula,CA,112431,9b,USW00053151,"FALLBROOK 5 NE, CA US",5.0,Feb 2,Jan 30,Feb 24,Dec 23,365,https://whichfrost.com/ca/temecula/
+Concord,NC,112395,8a,USC00311975,"CONCORD, NC US",3.2,Apr 1,Nov 2,Apr 16,Oct 21,215,https://whichfrost.com/nc/concord/
+Tyler,TX,112219,8b,USC00419207,"TYLER, TX US",0.9,Mar 7,Nov 21,Mar 27,Nov 4,257,https://whichfrost.com/tx/tyler/
+Davie,FL,112052,10b,USC00083163,"FT LAUDERDALE, FL US",5.3,,,,,365,https://whichfrost.com/fl/davie/
+South Fulton,GA,112003,8a,USW00013874,"ATLANTA HARTSFIELD INTL AP, GA US",8.2,Mar 15,Nov 20,Apr 4,Nov 4,252,https://whichfrost.com/ga/south-fulton/
+Peoria,IL,111696,6a,USW00014842,"PEORIA GTR PEORIA AP, IL US",6.8,Apr 16,Oct 23,May 4,Oct 9,189,https://whichfrost.com/il/peoria/
+Sparks,NV,111520,7a,USC00267697,"SPARKS, NV US",1.6,May 1,Oct 10,May 25,Sep 29,160,https://whichfrost.com/nv/sparks/
+Gresham,OR,111507,9a,USW00024242,"PORTLAND TROUTDALE AP, OR US",3.7,Mar 16,Nov 20,Apr 12,Oct 30,250,https://whichfrost.com/or/gresham/
+Santa Maria,CA,111346,9b,USW00023273,"SANTA MARIA PUBLIC AP, CA US",2.3,Feb 4,Dec 13,Mar 16,Nov 21,315,https://whichfrost.com/ca/santa-maria/
+Pueblo,CO,111166,6a,USC00058992,"WFO PUEBLO, CO US",4.9,Apr 30,Oct 9,May 12,Sep 28,162,https://whichfrost.com/co/pueblo/
+Hillsboro,OR,110337,8b,USW00094261,"PORTLAND-HILLSBORO AP, OR US",1.1,Apr 16,Oct 23,May 3,Oct 3,191,https://whichfrost.com/or/hillsboro/
+Sugar Land,TX,109851,9b,USC00418728,"SUGAR LAND, TX US",2.4,Feb 9,Dec 13,Mar 11,Nov 19,305,https://whichfrost.com/tx/sugar-land/
+Ventura,CA,109831,10a,USW00093110,"OXNARD VENTURA CO AP, CA US",5.4,,,,,365,https://whichfrost.com/ca/ventura/
+Downey,CA,109368,10b,USW00023129,"LONG BEACH DAUGHERTY FLD, CA US",8.8,,,,,365,https://whichfrost.com/ca/downey/
+Costa Mesa,CA,109131,10b,USW00093184,"SANTA ANA JOHN WAYNE AP, CA US",2.8,,,,,365,https://whichfrost.com/ca/costa-mesa/
+Centennial,CO,108853,6a,USW00093067,"DENVER CENTENNIAL AP, CO US",1.6,May 5,Oct 8,May 17,Sep 25,154,https://whichfrost.com/co/centennial/
+Edinburg,TX,108733,10a,USC00412758,"EDINBURG, TX US",1.4,Jan 8,Jan 2,Feb 21,Dec 11,365,https://whichfrost.com/tx/edinburg/
+Spokane Valley,WA,108267,7a,USW00094176,"SPOKANE FELTS FLD, WA US",4.3,Apr 26,Oct 15,May 10,Sep 30,170,https://whichfrost.com/wa/spokane-valley/
+Jurupa Valley,CA,108154,10a,USW00003171,"RIVERSIDE MUNI AP, CA US",3.9,Jan 9,Dec 30,Feb 21,Dec 5,362,https://whichfrost.com/ca/jurupa-valley/
+Bend,OR,106926,6b,USC00350694,"BEND, OR US",1.1,Jun 6,Sep 20,Jun 22,Sep 3,105,https://whichfrost.com/or/bend/
+West Covina,CA,106920,10a,USC00047050,"POMONA/FAIRPLEX, CA US",8.4,Jan 8,Dec 28,Feb 18,Dec 5,354,https://whichfrost.com/ca/west-covina/
+Boulder,CO,106803,6a,USC00050848,"BOULDER, CO US",2.4,May 6,Oct 5,May 18,Sep 21,151,https://whichfrost.com/co/boulder/
+Palm Coast,FL,106729,9b,USC00086767,"PALM COAST 6NE, FL US",6.9,Jan 24,Jan 11,Feb 18,Dec 19,356,https://whichfrost.com/fl/palm-coast/
+Lee's Summit,MO,106419,6b,USW00053879,"LEES SUMMIT MUNI AP, MO US",2.7,Apr 7,Oct 29,Apr 24,Oct 14,202,https://whichfrost.com/mo/lees-summit/
+Dearborn,MI,106377,6b,USC00202015,"DEARBORN, MI US",1.4,May 1,Oct 15,May 18,Oct 1,166,https://whichfrost.com/mi/dearborn/
+Green Bay,WI,106311,5b,USC00473271,"GREEN BAY BOTANICAL, WI US",5.6,May 7,Oct 9,May 22,Sep 23,154,https://whichfrost.com/wi/green-bay/
+St. George,UT,106288,8b,USC00427516,"ST GEORGE, UT US",3.3,Mar 14,Nov 10,Apr 6,Oct 27,239,https://whichfrost.com/ut/st-george/
+Brockton,MA,105788,6b,USC00190860,"BROCKTON, MA US",2.6,Apr 22,Oct 19,May 5,Oct 5,178,https://whichfrost.com/ma/brockton/
+Renton,WA,105543,9a,USW00094248,"RENTON MUNI AP, WA US",1.3,Mar 13,Nov 16,Mar 31,Oct 29,248,https://whichfrost.com/wa/renton/
+Sandy Springs,GA,105505,8a,USW00053863,"ATLANTA PEACHTREE AP, GA US",5.5,Mar 25,Nov 9,Apr 12,Oct 26,228,https://whichfrost.com/ga/sandy-springs/
+Rialto,CA,104918,10a,USC00047473,"RIVERSIDE CITRUS EXP, CA US",10.5,Jan 10,Jan 2,Feb 17,Dec 11,365,https://whichfrost.com/ca/rialto/
+El Monte,CA,104639,10b,USC00047785,"SAN GABRIEL FIRE DEPT, CA US",4.1,Jan 4,Jan 2,Jan 28,Dec 18,365,https://whichfrost.com/ca/el-monte/
+Vacaville,CA,103994,9b,USW00093241,"VACAVILLE NUT TREE AP, CA US",1.4,Feb 18,Nov 28,Mar 25,Nov 12,283,https://whichfrost.com/ca/vacaville/
+Fishers,IN,103986,6a,USC00121303,"CARMEL 3 E, IN US",4.8,Apr 21,Oct 21,May 8,Oct 6,183,https://whichfrost.com/in/fishers/
+South Bend,IN,103713,6a,USC00128437,"S BEND, IN US",2.0,Apr 23,Oct 23,May 9,Oct 9,181,https://whichfrost.com/in/south-bend/
+Carmel,IN,103606,6a,USC00121303,"CARMEL 3 E, IN US",4.8,Apr 21,Oct 21,May 8,Oct 6,183,https://whichfrost.com/in/carmel/
+Yuma,AZ,103559,10a,USW00003145,"YUMA MCAS, AZ US",10.8,,,,,365,https://whichfrost.com/az/yuma/
+Burbank,CA,103533,10a,USC00041194,"BURBANK VALLEY PUMP PLT, CA US",1.3,Jan 2,Dec 26,Jan 31,Dec 5,364,https://whichfrost.com/ca/burbank/
+Lynn,MA,103489,7a,USC00194502,"MARBLEHEAD, MA US",5.3,Apr 25,Oct 20,May 13,Oct 5,176,https://whichfrost.com/ma/lynn/
+Quincy,MA,103434,7a,USC00193624,"HINGHAM, MA US",5.5,Apr 25,Oct 22,May 8,Oct 6,177,https://whichfrost.com/ma/quincy/
+El Cajon,CA,103291,10a,USC00042706,"EL CAJON, CA US",1.9,Jan 6,Dec 21,Feb 7,Dec 1,350,https://whichfrost.com/ca/el-cajon/
+Fayetteville,AR,103134,7a,USC00032444,"FAYETTEVILLE EXP STN, AR US",2.1,Apr 4,Oct 31,Apr 22,Oct 17,209,https://whichfrost.com/ar/fayetteville/
+Suffolk,VA,103105,8a,USC00448192,"SUFFOLK LAKE KILBY, VA US",2.9,Mar 27,Nov 15,Apr 9,Nov 2,233,https://whichfrost.com/va/suffolk/
+San Mateo,CA,103006,10a,USW00023234,"SAN FRANCISCO INTL AP, CA US",5.1,Dec 29,Dec 26,Jan 13,Dec 11,365,https://whichfrost.com/ca/san-mateo/
+Chico,CA,102911,9b,USC00041715,"CHICO UNIV FARM, CA US",4.7,Mar 4,Nov 17,Apr 2,Nov 1,257,https://whichfrost.com/ca/chico/
+Inglewood,CA,102774,10b,USC00042214,"CULVER CITY, CA US",5.2,,,,,365,https://whichfrost.com/ca/inglewood/
+Wichita Falls,TX,102372,8a,USW00013966,"WICHITA FALLS MUNI AP, TX US",5.3,Mar 26,Nov 9,Apr 14,Oct 25,228,https://whichfrost.com/tx/wichita-falls/
+Boca Raton,FL,102238,11a,USC00085184,"LOXAHATCHEE NWR, FL US",11.1,Jan 22,Jan 17,Feb 7,Dec 31,365,https://whichfrost.com/fl/boca-raton/
+Hesperia,CA,101836,8b,USC00043937,"HESPERIA 2E, CA US",3.2,Feb 28,Dec 1,Apr 3,Nov 11,270,https://whichfrost.com/ca/hesperia/
+Daly City,CA,101418,10a,USC00047767,"SAN FRANCISCO OCEANSIDE, CA US",2.9,Dec 30,Dec 25,Mar 13,Nov 26,365,https://whichfrost.com/ca/daly-city/
+Georgetown,TX,101344,9a,USC00413507,"GEORGETOWN LAKE, TX US",1.4,Mar 6,Nov 24,Mar 30,Nov 5,259,https://whichfrost.com/tx/georgetown/
+New Bedford,MA,101318,7a,USW00094726,"NEW BEDFORD MUNI AP, MA US",1.5,Apr 29,Oct 15,May 15,Oct 2,167,https://whichfrost.com/ma/new-bedford/
+Albany,NY,101317,6a,USW00014735,"ALBANY AP, NY US",5.4,Apr 27,Oct 15,May 11,Oct 3,169,https://whichfrost.com/ny/albany/
+Davenport,IA,100938,5b,USC00117391,"ROCK ISLAND L&D 15, IL US",3.4,Apr 19,Oct 22,May 4,Oct 7,184,https://whichfrost.com/ia/davenport/
+Plantation,FL,100694,10b,USC00083163,"FT LAUDERDALE, FL US",4.1,,,,,365,https://whichfrost.com/fl/plantation/
+Deltona,FL,100513,9b,USC00087982,"SANFORD, FL US",7.4,Jan 26,Jan 12,Feb 24,Dec 20,359,https://whichfrost.com/fl/deltona/
+Federal Way,WA,100252,8b,USC00458278,"TACOMA #1, WA US",5.7,Mar 8,Nov 14,Mar 31,Oct 30,250,https://whichfrost.com/wa/federal-way/
+San Angelo,TX,100159,8a,USW00023034,"SAN ANGELO, TX US",5.4,Mar 20,Nov 10,Apr 12,Oct 28,232,https://whichfrost.com/tx/san-angelo/
+Tracy,CA,100136,9b,USC00048999,"TRACY CARBONA, CA US",6.6,Feb 25,Nov 26,Apr 6,Nov 8,272,https://whichfrost.com/ca/tracy/
+Sunrise,FL,100128,10b,USW00012885,"FT LAUDERDALE EXECUTIVE AP, FL US",5.9,,,,,365,https://whichfrost.com/fl/sunrise/

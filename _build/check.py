@@ -81,7 +81,7 @@ for f in files:
         if rel == "404.html":
             if "noindex" not in raw:
                 fail("404-indexable")
-        elif "noindex" in raw and not _thin_rel(rel):
+        elif "noindex" in raw:
             fail(f"noindex {rel}")
         if "static.cloudflareinsights.com/beacon.min.js" not in raw:
             fail(f"nobeacon {rel}")
@@ -178,7 +178,8 @@ for c in cities:
     else:
         if "NOAA did not compute a median last spring freeze at 32°F for this station." not in raw:
             fail(f"springmissing {rel}")
-    if 'type="FAQPage"' not in raw and '"FAQPage"' not in raw:
+    # City pages no longer carry a stamped FAQ. Hub pages still may.
+    if False and 'type="FAQPage"' not in raw and '"FAQPage"' not in raw:
         fail(f"nofaq {rel}")
 
 need = [("tx", "austin"), ("co", "denver"), ("ga", "atlanta"), ("il", "chicago"), ("mn", "minneapolis"),
