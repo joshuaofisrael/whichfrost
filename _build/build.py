@@ -17,7 +17,8 @@ from config import (SITE_INDEXABLE, BRAND, DOMAIN, BASE_URL, PUBLISHED, PUBLISHE
                     TOMATO_GUIDE_PUBLISHED, TOMATO_GUIDE_PUBLISHED_H, ADSENSE_PUB,
                     ANCHORAGE_REFRESH, ANCHORAGE_REFRESH_H,
                     HARD_FREEZE_GUIDE_PUBLISHED, HARD_FREEZE_GUIDE_PUBLISHED_H, FROST_HERO,
-                    PROTECT_GUIDE_PUBLISHED, PROTECT_GUIDE_PUBLISHED_H, PROTECT_HERO)
+                    PROTECT_GUIDE_PUBLISHED, PROTECT_GUIDE_PUBLISHED_H, PROTECT_HERO,
+                    DEPTH_REFRESH, DEPTH_REFRESH_H)
 from planting import SOURCES, GA_SOURCE, GA_MONTHS, offset_rows
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -444,6 +445,261 @@ def season_place(city, cities):
 def city_link(c):
     return f'<a href="/{c["st"].lower()}/{c["slug"]}/">{E(c["name"])}</a>'
 
+def raw_md(city, key):
+    return (city["station_rec"]["dates"].get(key, "") or "").strip()
+
+def gap_days(later, earlier):
+    """Calendar gap that can cross New Year. None if either date is missing."""
+    g = calendar_gap(later, earlier)
+    if g is None:
+        return None
+    if g < 0:
+        return g + 365
+    return g
+
+def nearby_gap(a, b):
+    """Smaller calendar gap between two MMDD values. January 3 and January 4 are 1 day apart."""
+    g1 = gap_days(a, b)
+    g2 = gap_days(b, a)
+    if g1 is None:
+        return g2
+    if g2 is None:
+        return g1
+    return min(g1, g2)
+
+def spring_order(city):
+    """Sort last spring freeze dates so December comes before January."""
+    raw = raw_md(city, "prblst-t32fp50")
+    if not raw or len(raw) < 5 or raw[2] != "/":
+        return (99, 99)
+    month, day = int(raw[:2]), int(raw[3:5])
+    if month == 12:
+        return (0, day)
+    return (month, day)
+
+def fall_order(city):
+    """Sort first fall freeze dates so January comes after December."""
+    raw = raw_md(city, "prbfst-t32fp50")
+    if not raw or len(raw) < 5 or raw[2] != "/":
+        return (99, 99)
+    month, day = int(raw[:2]), int(raw[3:5])
+    if month <= 6:
+        return (month + 12, day)
+    return (month, day)
+
+def city_depth_block(city, cities):
+    """City-specific reading of the NOAA table. Every figure is from the cache."""
+    name = city["name"]
+    state = US[city["st"]]
+    s = city["station_rec"]
+    dates = s["dates"]
+    label = station_label(s["name"])
+    sid = s["id"]
+    sp = spring50(city)
+    fa = fall50(city)
+    p10 = fmt_date(dates.get("prblst-t32fp10", ""))
+    t36 = fmt_date(dates.get("prblst-t36fp50", ""))
+    t28 = fmt_date(dates.get("prblst-t28fp50", ""))
+    raw32 = raw_md(city, "prblst-t32fp50")
+    raw10 = raw_md(city, "prblst-t32fp10")
+    gap10 = gap_days(raw10, raw32) if p10 and sp else None
+    elev_ft = round(s["elev_m"] * 3.28084)
+    dist = miles_text(city["miles"])
+    parts = []
+
+    if sp and p10 and gap10 is not None:
+        parts.append(
+            f"<h2>How to read the {E(name)} median</h2>"
+            f"<p>{E(name)}'s headline date is {E(sp)}, the NOAA 50 percent last spring freeze at 32°F. "
+            f"In the 1991 to 2020 record that is the middle of the station history, not a promise about this year. "
+            f"The 10 percent date is {E(p10)}. Those two spring dates sit {gap10} days apart on the calendar. "
+            f"If you plant tender seedlings on {E(sp)}, the later 10 percent date is the more cautious marker. "
+            f'<a href="/guides/how-to-read-frost-probability-dates/">How to read 10, 50, and 90 percent frost dates</a> '
+            f"walks through that flip for spring and fall.</p>")
+    elif sp:
+        parts.append(
+            f"<h2>How to read the {E(name)} median</h2>"
+            f"<p>{E(name)}'s headline date is {E(sp)}, the NOAA 50 percent last spring freeze at 32°F. "
+            f"NOAA did not compute the 10 percent spring date for this station, so this page does not invent a later marker. "
+            f"The 50 percent date is still a median, not a forecast.</p>")
+    else:
+        t36_bit = f" The median last spring date at 36°F is {E(t36)}." if t36 else ""
+        parts.append(
+            f"<h2>How to read the {E(name)} table</h2>"
+            f"<p>NOAA did not compute a median last spring freeze at 32°F for {E(label)}. "
+            f"That is flag Y or another NOAA special value, not a missing lookup.{t36_bit} "
+            f"A blank 32°F cell is not January 1 and not a claim that frost never happens. "
+            f'<a href="/no-computed-frost-date/">Cities with no computed 32°F frost date</a> lists the rest of that group.</p>')
+
+    if fa:
+        parts.append(
+            f"<p>Fall is a separate column. The median first 32°F freeze is {E(fa)}. "
+            f"NOAA's growing season element, which this site does not rebuild by subtracting the two dates, "
+            f"is {season_days(city) if season_days(city) is not None else 'not computed'}"
+            f"{' days' if season_days(city) is not None else ''}. "
+            f"A long season and a late spring freeze can both be true. Check both numbers before you treat one date as the whole year.</p>")
+
+    thresh_bits = []
+    if t36:
+        thresh_bits.append(f"{E(t36)} at 36°F")
+    if sp:
+        thresh_bits.append(f"{E(sp)} at 32°F")
+    else:
+        thresh_bits.append("not computed at 32°F")
+    if t28:
+        thresh_bits.append(f"{E(t28)} at 28°F")
+    else:
+        thresh_bits.append("not computed at 28°F")
+    parts.append(
+        f"<h2>36°F, 32°F, and 28°F at this station</h2>"
+        f"<p>The median last spring dates at {E(label)} are {', '.join(thresh_bits)}. "
+        f'<a href="/guides/hard-freeze-vs-frost/">Hard freeze, frost, and a freeze warning</a> is where those three numbers '
+        f"are matched to National Weather Service wording. A frost in the middle 30s is not the same event as a 28°F hard freeze.</p>")
+
+    station_note = (
+        f"<h2>Why this station, and not another one nearby</h2>"
+        f"<p>Which Frost matches {E(name)} to the nearest NOAA normals station that published a frost product, then stops. "
+        f"{E(label)} ({E(sid)}) is {E(dist)} from the Census city point, at {elev_ft} feet. "
+        f"A second station a few miles away can sit closer to water or higher on a slope, and NOAA can publish a different median there. "
+        f"This page does not average those records.</p>")
+    if city["st"] == "CA" and city["slug"] == "san-francisco":
+        station_note = (
+            "<h2>The station is not downtown San Francisco</h2>"
+            f"<p>The Census Bureau 2024 Gazetteer internal point for San Francisco city is 37.727239, -123.032229. "
+            f"That point sits offshore because the incorporated city includes the Farallon Islands. "
+            f"The nearest NOAA frost product station, {E(label)} ({E(sid)}), is {E(dist)} from that Census point. "
+            f"The ZIP used for the USDA zone is {E(city['zip'])}, {E(miles_text(city['zone_miles']))} from the same point. "
+            f"A reader who assumes this page is a downtown San Francisco thermometer is using the wrong place. "
+            f"The median last spring 32°F freeze on this page is {E(sp) if sp else 'not computed'}. "
+            f"Whether that record matches a foggy west side garden or a warmer inland block is a question the station file cannot answer. "
+            f'<a href="https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt" rel="nofollow noopener">Census 2024 California place gazetteer</a>.</p>')
+    elif city["miles"] >= 15:
+        station_note += (
+            f"<p>This match is long for this site. {E(dist)} is inside the 50 mile cap, and still far enough that elevation and land cover can differ from the city center. "
+            f"The distance is printed here so it is not buried in a table cell.</p>")
+    parts.append(station_note)
+
+    shared = [c for c in cities if c["station"] == city["station"] and not (c["st"] == city["st"] and c["slug"] == city["slug"])]
+    if shared:
+        share_bits = ", ".join(
+            f'{city_link(c)} ({E(miles_text(c["miles"]))} from that city point)' for c in shared)
+        parts.append(
+            f"<p>Other city pages on this site that match the same station: {share_bits}. "
+            f"Those pages share the NOAA dates. They do not share the city name, the ZIP zone, or the miles to the station. "
+            f"If two pages that share a station id ever print different dates, that is a bug.</p>")
+
+    same = [c for c in cities if c["st"] == city["st"] and c["slug"] != city["slug"]]
+    same.sort(key=lambda c: haversine(city["lat"], city["lon"], c["lat"], c["lon"]))
+    near = same[:4]
+    if near:
+        rows = []
+        for c in near:
+            rows.append(
+                f'<tr><td>{city_link(c)}</td><td>{E(c["station"])}</td>'
+                f'<td>{E(spring50(c) or "Not computed")}</td>'
+                f'<td>{E(fall50(c) or "Not computed")}</td>'
+                f'<td>{E(miles_text(c["miles"]))}</td></tr>')
+        first = near[0]
+        gap_near = None
+        if sp and spring50(first):
+            gap_near = nearby_gap(raw_md(city, "prblst-t32fp50"), raw_md(first, "prblst-t32fp50"))
+        near_sentence = (
+            f"{E(name)}'s nearest other city page in {E(state)} is {city_link(first)}. ")
+        if first["station"] == city["station"]:
+            near_sentence += "Those two pages share a station, so the NOAA dates match."
+        elif gap_near is not None and sp and spring50(first):
+            day_word = "day" if gap_near == 1 else "days"
+            near_sentence += (
+                f"{E(name)}'s median last spring freeze is {gap_near} {day_word} from {E(first['name'])} on the calendar. "
+                f"That gap is two stations, not a blended metro date.")
+        else:
+            near_sentence += "Open that page if the date you remember belongs to a neighbor, not to this city."
+        parts.append(
+            f"<h2>Nearest city pages, with their own stations</h2>"
+            f"<p>These are the closest other city pages in {E(state)}. Distances in the last column are city point to station, not a claim that the gardens share weather. {near_sentence}</p>"
+            f'<div class="tablewrap"><table class="list"><thead><tr>'
+            f"<th>City</th><th>Station</th><th>Last spring 32°F</th><th>First fall 32°F</th><th>Station miles</th>"
+            f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+
+    zone = city.get("zone")
+    if zone:
+        peers = [c for c in cities if c.get("zone") == zone and spring50(c) and not (c["st"] == city["st"] and c["slug"] == city["slug"])]
+        peer_html = ""
+        if peers and sp:
+            peers.sort(key=spring_order)
+            early, late = peers[0], peers[-1]
+            peer_html = (
+                f" Other zone {E(zone)} cities on this site with a computed spring date run from {E(spring50(early))} in "
+                f"{city_link(early)}, {E(US[early['st']])} to {E(spring50(late))} in {city_link(late)}, {E(US[late['st']])}. "
+                f"Same winter band, different spring medians.")
+        zrange = city.get("zone_range") or ""
+        parts.append(
+            f"<h2>Zone {E(zone)} is winter cold, not this spring date</h2>"
+            f"<p>ZIP {E(city['zip'])} maps to USDA zone {E(zone)} ({E(zrange)}°F) on the 2023 hardiness map. "
+            f"That band is the average annual extreme minimum, used for perennial survival. It is not {E(sp) if sp else 'a frost date'}."
+            f"{peer_html} "
+            f'<a href="/zones/{E(zone)}/">The zone {E(zone)} page</a> lists the rest. '
+            f'<a href="/guides/usda-zone-vs-frost-date/">USDA zone versus frost date</a> is the guide for that mix up.</p>')
+
+    parts.append(
+        f"<p>Tomato timing is a separate question from the median. "
+        f'<a href="/guides/when-to-plant-tomatoes/">When to plant tomatoes after the last frost</a> cites extension pages that wait until frost danger has passed. '
+        f"{E(name)}'s 50 percent date is the lookup those pages start from, not the transplant day itself.</p>")
+    return "\n".join(parts)
+
+def state_depth_block(st, cities):
+    """State-specific spread from the same city cache. Not a second dataset."""
+    state = US[st]
+    with_spring = [c for c in cities if spring50(c)]
+    with_fall = [c for c in cities if fall50(c)]
+    no_spring = [c for c in cities if not spring50(c)]
+    parts = []
+    if with_spring:
+        early = min(with_spring, key=spring_order)
+        late = max(with_spring, key=spring_order)
+        parts.append(
+            f"<p>Look up the city, then read the 10 percent spring date on that city page. "
+            f"The medians in this table run from {E(spring50(early))} ({city_link(early)}) to {E(spring50(late))} ({city_link(late)}). "
+            f"The 50 percent date is the middle of the 1991 to 2020 record. It is not the last freeze of this year.</p>")
+    else:
+        parts.append(
+            f"<p>None of the {E(state)} cities on this site have a computed NOAA last spring 32°F date. "
+            f'<a href="/no-computed-frost-date/">Cities with no computed 32°F frost date</a> explains that flag.</p>')
+    if with_fall:
+        early_f = min(with_fall, key=fall_order)
+        late_f = max(with_fall, key=fall_order)
+        parts.append(
+            f"<p>Fall medians are a second map. The earliest median first 32°F freeze among these {E(state)} cities is "
+            f"{E(fall50(early_f))} in {city_link(early_f)}. The latest is {E(fall50(late_f))} in {city_link(late_f)}. "
+            f"A city that thaws early in spring can still freeze early in fall. Check both columns.</p>")
+    far = max(cities, key=lambda c: c["miles"])
+    zs = sorted({c["zone"] for c in cities if c.get("zone")}, key=lambda z: (int(z[:-1]), z[-1]))
+    ztxt = ", ".join(zs) if zs else "none assigned"
+    parts.append(
+        f"<p>Hardiness zones on these cities: {E(ztxt)}. A zone is the average coldest winter temperature. "
+        f"Two cities can share a zone and still differ by weeks on the frost table. "
+        f"The furthest station match in this state is {city_link(far)} at {E(miles_text(far['miles']))}. "
+        f'<a href="/guides/usda-zone-vs-frost-date/">Zone versus frost date</a> is the guide for that mix up.</p>')
+    if no_spring:
+        names = ", ".join(city_link(c) for c in sorted(no_spring, key=lambda c: c["name"]))
+        parts.append(
+            f"<p>{len(no_spring)} {E(state)} {'city' if len(no_spring)==1 else 'cities'} on this site "
+            f"{'has' if len(no_spring)==1 else 'have'} no computed 32°F spring date: {names}. "
+            f"Those pages still show 36°F dates where NOAA published them.</p>")
+    shared_groups = {}
+    for c in cities:
+        shared_groups.setdefault(c["station"], []).append(c)
+    shared = [g for g in shared_groups.values() if len(g) > 1]
+    if shared:
+        bits = []
+        for g in shared[:4]:
+            names = " and ".join(c["name"] for c in g)
+            bits.append(f"{names} share {g[0]['station']}")
+        parts.append(
+            f"<p>Some {E(state)} cities share a station and therefore share every NOAA date: {E('; '.join(bits))}. "
+            f"Open either page for the table. The miles to the station still differ.</p>")
+    return "\n".join(parts)
+
 def calendar_gap(later, earlier):
     """Days from earlier MMDD to later MMDD on a non-leap calendar.
 
@@ -582,7 +838,7 @@ def city_page(city, cities):
     zrange = city.get("zone_range") or ""
     dist = miles_text(city["miles"])
     h1 = f"{name}, {state} frost dates and planting calendar"
-    title = f"Which frost date for {name}, {state}"
+    title = f"Last frost date in {name}, {state}"
     if sp and fa:
         desc = f"Median last 32°F freeze in {name}, {state}: {sp} in spring and {fa} in fall, from NOAA 1991 to 2020 normals."
         lead_frost = (f"The median last spring freeze at 32°F is {sp}. "
@@ -644,6 +900,10 @@ def city_page(city, cities):
         sources.append((GA_SOURCE["title"], GA_SOURCE["url"]))
     elif st in SOURCES:
         sources.append((SOURCES[st]["title"], SOURCES[st]["url"]))
+    if st == "CA" and city["slug"] == "san-francisco":
+        sources.append((
+            "U.S. Census Bureau, 2024 Gazetteer places, California (San Francisco internal point)",
+            "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_06.txt"))
     is_anchorage = st == "AK" and city["slug"] == "anchorage"
     is_birmingham = st == "AL" and city["slug"] == "birmingham"
     if is_anchorage:
@@ -651,7 +911,7 @@ def city_page(city, cities):
     elif is_birmingham:
         verified = PROTECT_GUIDE_PUBLISHED_H
     else:
-        verified = PUBLISHED_H
+        verified = DEPTH_REFRESH_H
     anchorage_html = ""
     birmingham_html = ""
     end_related = ""
@@ -745,6 +1005,7 @@ def city_page(city, cities):
 <p>Those three thresholds are medians, not a warning for a given night. <a href="/guides/protect-plants-from-frost/">How to protect plants from frost</a> is the page for covers, watering the soil, and moving pots, and for the temperatures extension services name for each step.</p>
 {anchorage_html}
 {birmingham_html}
+{city_depth_block(city, cities)}
 {planting_block(city, cities)}
 {end_related}
 <h2>More pages</h2>
@@ -761,7 +1022,7 @@ def city_page(city, cities):
     elif is_birmingham:
         modified = PROTECT_GUIDE_PUBLISHED
     else:
-        modified = None
+        modified = DEPTH_REFRESH
     schemas = [article(h1, path, published=PUBLISHED, modified=modified), faq_ld(faqs)]
     page(path, title, desc, body, crumbs, schemas, nav_current=None, lastmod=modified)
 
@@ -1030,8 +1291,9 @@ def state_page(st, cities):
         (f"How were {state} cities chosen?",
          f"Each city is an incorporated place with a 2024 Census population of at least 100,000, whose nearest NOAA normals station with a frost product is within 50 miles of the city center. {len(cities)} {state} places are on this site.")]
     body = f'''<article class="prose wide"><h1>{E(state)} frost dates</h1>
-<p class="byline">By {BRAND}. Last verified {PUBLISHED_H}.</p>
+<p class="byline">By {BRAND}. Last verified {DEPTH_REFRESH_H}.</p>
 <p class="answer">{len(cities)} {E(state)} cities. The date columns are the NOAA 50 percent 32°F last spring freeze and first fall freeze at the nearest station. Open a city for the full table, the station, and the planting notes.</p>
+{state_depth_block(st, cities)}
 <div class="tablewrap"><table class="list"><thead><tr><th>City</th><th>Zone</th><th>Last 32°F</th><th>First 32°F</th><th>Station distance</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 {zone_block}
 <h2>Nearby states</h2><p>{neigh or "No neighboring state has a city page in this build."}</p>
@@ -1039,10 +1301,11 @@ def state_page(st, cities):
 {faq_html(faqs)}
 <p class="note">Source: <a href="{NOAA_HOME}" rel="nofollow noopener">NOAA NCEI 1991 to 2020 climate normals</a>. <a href="/methodology/">How the station is chosen</a>.</p>
 </article>'''
-    page(path, f"Which frost date should I use in {state}",
+    page(path, f"Last frost dates in {state}",
          f"Last and first 32°F frost dates for {len(cities)} {state} cities, from NOAA 1991 to 2020 normals at the nearest station.",
          body, [("/", "Home"), ("/states/", "States"), (path, state)],
-         [article(f"{state} frost dates", path), faq_ld(faqs)], nav_current="/states/")
+         [article(f"{state} frost dates", path, modified=DEPTH_REFRESH), faq_ld(faqs)], nav_current="/states/",
+         lastmod=DEPTH_REFRESH)
 
 def related_reads(items):
     """items: list of (href, title, blurb). Thumbs use the site og mark until article photos exist.
@@ -1093,10 +1356,8 @@ def zone_frost_section(zone, cities):
         f'<p>USDA zone {E(zone)} is a winter minimum band. The frost dates below are NOAA 1991 to 2020 medians at 32°F for the '
         f'{n} large {city_word} on this site that fall in that band. They are medians, not guarantees for any single year.</p>')
     if with_spring:
-        def spring_raw(c):
-            return c["station_rec"]["dates"].get("prblst-t32fp50", "99/99")
-        earliest = min(with_spring, key=lambda t: spring_raw(t[0]))
-        latest = max(with_spring, key=lambda t: spring_raw(t[0]))
+        earliest = min(with_spring, key=lambda t: spring_order(t[0]))
+        latest = max(with_spring, key=lambda t: spring_order(t[0]))
         ec, esp, efa, egsl = earliest
         lc, lsp, lfa, lgsl = latest
         if ec["slug"] == lc["slug"] and ec["st"] == lc["st"]:
@@ -1519,7 +1780,7 @@ def home(cities):
 <h2>Large cities</h2><ul class="cols">{"".join(feats)}</ul>
 <h2>Hardiness zones</h2><p>What to plant now, by USDA zone: {zlinks}.</p>
 <h2>More lookups</h2>
-<p><a href="/guides/when-to-plant-tomatoes/">When to plant tomatoes after your last frost</a>. <a href="/guides/hard-freeze-vs-frost/">Hard freeze, frost, and a freeze warning</a>. <a href="/guides/protect-plants-from-frost/">How to protect plants from frost</a> (covers, watering the soil, and moving pots). <a href="/longest-and-shortest-growing-season/">Which cities have the longest and shortest growing season</a>. <a href="/no-computed-frost-date/">Cities with no computed 32°F frost date</a>.</p>
+<p><a href="/guides/when-to-plant-tomatoes/">When to plant tomatoes after your last frost</a>. <a href="/guides/hard-freeze-vs-frost/">Hard freeze, frost, and a freeze warning</a>. <a href="/guides/protect-plants-from-frost/">How to protect plants from frost</a> (covers, watering the soil, and moving pots). <a href="/guides/how-to-read-frost-probability-dates/">How to read 10, 50, and 90 percent frost dates</a>. <a href="/guides/usda-zone-vs-frost-date/">USDA zone versus frost date</a>. <a href="/longest-and-shortest-growing-season/">Which cities have the longest and shortest growing season</a>. <a href="/no-computed-frost-date/">Cities with no computed 32°F frost date</a>.</p>
 {faq_html(faqs)}
 </article>'''
     page("/", "Which frost date should I use? | Which Frost",
@@ -1793,13 +2054,159 @@ def protect_plants_guide(cities):
           faq_ld(faqs)],
          lastmod=PROTECT_GUIDE_PUBLISHED)
 
+def probability_guide_page(cities):
+    """How NOAA 10, 50, and 90 percent frost dates work, with Austin and Denver as worked rows."""
+    path = "/guides/how-to-read-frost-probability-dates/"
+    austin = lookup_city(cities, "TX", "austin")
+    denver = lookup_city(cities, "CO", "denver")
+    a32 = spring50(austin)
+    a10 = fmt_date(austin["station_rec"]["dates"].get("prblst-t32fp10", ""))
+    a90 = fmt_date(austin["station_rec"]["dates"].get("prblst-t32fp90", ""))
+    af = fall50(austin)
+    af10 = fmt_date(austin["station_rec"]["dates"].get("prbfst-t32fp10", ""))
+    d32 = spring50(denver)
+    d10 = fmt_date(denver["station_rec"]["dates"].get("prblst-t32fp10", ""))
+    d90 = fmt_date(denver["station_rec"]["dates"].get("prblst-t32fp90", ""))
+    df = fall50(denver)
+    df10 = fmt_date(denver["station_rec"]["dates"].get("prbfst-t32fp10", ""))
+    gap_a = gap_days(austin["station_rec"]["dates"].get("prblst-t32fp10", ""),
+                     austin["station_rec"]["dates"].get("prblst-t32fp50", ""))
+    gap_d = gap_days(denver["station_rec"]["dates"].get("prblst-t32fp10", ""),
+                     denver["station_rec"]["dates"].get("prblst-t32fp50", ""))
+    h1 = "How to read 10, 50, and 90 percent frost dates"
+    title = "How to read 10, 50, and 90 percent frost dates"
+    desc = "NOAA spring 10 percent is later than the median. Fall 10 percent is earlier. Austin and Denver show the flip."
+    faqs = [
+        ("Which frost date should I plant from?",
+         "The 50 percent date is the median for 1991 to 2020. About half of years still freeze after the spring median. Tender crops need the later 10 percent spring date, an extension offset counted from the median, or both."),
+        ("Why is the fall 10 percent date earlier than the median?",
+         "NOAA's fall figure is the chance the first freeze happens on or before that day. A 10 percent fall date is a cautious early marker. A 10 percent spring date is a cautious late marker. The two seasons flip."),
+        ("Is a probability date a forecast?",
+         "No. These are 1991 to 2020 climate normals for one station. A freeze warning is a forecast for a particular night."),
+    ]
+    body = f'''<article class="prose wide"><h1>{E(h1)}</h1>
+<p class="byline">By {BRAND}. Published {DEPTH_REFRESH_H}.</p>
+<div class="answer"><p>On this site the headline frost date is NOAA's 50 percent probability date at 32°F. In spring, that is the median date with a 50 percent chance the last freeze is still to come on or after it. In fall, it is the median date with a 50 percent chance the first freeze is on or before it. The 10 percent spring date is later. The 10 percent fall date is earlier. Neither number is a forecast.</p></div>
+<p class="note">The definition is in the <a href="{NOAA_METHOD}" rel="nofollow noopener">NOAA Normals Calculation Methodology 2020</a>. City tables on this site print the same three probabilities at 36°F, 32°F, and 28°F.</p>
+<h2>Spring and fall do not use the same direction</h2>
+<p>A reader who treats "10 percent" as "the cautious date" without checking the season will plant too early in spring or harvest too late in fall. NOAA's spring probability date is the chance the last freeze happens on or after that day. NOAA's fall probability date is the chance the first freeze happens on or before that day. The methodology PDF is the source for that wording.</p>
+<p>Spring 90 percent is an earlier date: a freeze is still likely. Spring 10 percent is a later date: only a 10 percent chance the last freeze is still to come. Fall 10 percent is an earlier date: only a 10 percent chance the first freeze has already happened by then. Fall 90 percent is a later date.</p>
+<h2>Austin and Denver, same columns, different climates</h2>
+<p>Both rows below are the NOAA 32°F figures from the station named on the city page. They are 1991 to 2020 medians, not a 2026 forecast.</p>
+<div class="tablewrap"><table class="list"><thead><tr><th>City</th><th>Spring 90 percent</th><th>Spring 50 percent</th><th>Spring 10 percent</th><th>Fall 50 percent</th><th>Fall 10 percent</th></tr></thead><tbody>
+<tr><td><a href="/tx/austin/">Austin, Texas</a></td><td>{E(a90)}</td><td>{E(a32)}</td><td>{E(a10)}</td><td>{E(af)}</td><td>{E(af10)}</td></tr>
+<tr><td><a href="/co/denver/">Denver, Colorado</a></td><td>{E(d90)}</td><td>{E(d32)}</td><td>{E(d10)}</td><td>{E(df)}</td><td>{E(df10)}</td></tr>
+</tbody></table></div>
+<p>Austin's spring median is {E(a32)}. The 10 percent date is {E(a10)}, {gap_a} days later. Denver's spring median is {E(d32)}. The 10 percent date is {E(d10)}, {gap_d} days later. A national "plant after mid April" rule would miss both cities. Austin's median first fall freeze is {E(af)}. The fall 10 percent date is {E(af10)}, earlier than the median. Denver's fall median is {E(df)}, and its fall 10 percent date is {E(df10)}.</p>
+<p>If you only remember one caution, remember this: about half of years still freeze after the spring median. Tender crops need the later 10 percent date, or an extension offset counted from the median, or both. <a href="/guides/when-to-plant-tomatoes/">When to plant tomatoes</a> is the crop page that uses that caution.</p>
+<h2>What the other two thresholds are for</h2>
+<p>Each city table also prints 36°F and 28°F. Those are NOAA freeze probability dates at those temperatures, not a warning. The <a href="/guides/hard-freeze-vs-frost/">hard freeze guide</a> matches 36°F, 32°F, and 28°F to National Weather Service wording. A frost can form in the middle 30s. A hard freeze is 28°F or lower.</p>
+<h2>How to use a city page</h2>
+<ol>
+<li>Open the city from the <a href="/">home search</a> or a <a href="/states/">state hub</a>.</li>
+<li>Read the 50 percent last spring 32°F date. That is the median.</li>
+<li>Read the 10 percent spring date on the same table. That is the later, more cautious marker.</li>
+<li>If the crop is tender, wait past the median or be ready to cover plants. The <a href="/guides/protect-plants-from-frost/">frost protection guide</a> is the page for covers, soil water, and pots.</li>
+<li>Watch a short range forecast the week you plant. The median does not replace tonight's warning.</li>
+</ol>
+{related_reads([
+    ("/tx/austin/", "Austin frost dates", f"Median last 32°F freeze {a32}. The 10 percent date is {a10}."),
+    ("/co/denver/", "Denver frost dates", f"Median last 32°F freeze {d32}. The 10 percent date is {d10}."),
+    ("/guides/usda-zone-vs-frost-date/", "USDA zone versus frost date", "A winter minimum band is not a sowing date."),
+    ("/methodology/", "Sources and methods", "How the station is chosen, and what NOAA's special values mean."),
+])}
+{faq_html(faqs)}
+<section class="sources"><h2>Sources</h2><ul>
+<li><a href="{NOAA_HOME}" rel="nofollow noopener">NOAA NCEI U.S. Climate Normals 1991 to 2020</a></li>
+<li><a href="{NOAA_METHOD}" rel="nofollow noopener">NOAA Normals Calculation Methodology 2020</a></li>
+<li><a href="/tx/austin/">Austin station table on this site</a>, from the {PUBLISHED_H} cache</li>
+<li><a href="/co/denver/">Denver station table on this site</a>, from the {PUBLISHED_H} cache</li>
+</ul>
+<p class="note">Station files retrieved {PUBLISHED_H}. Austin uses {E(austin["station"])}. Denver uses {E(denver["station"])}. The Denver 32°F spring and fall medians were checked again against the NCEI annual normals service on {DEPTH_REFRESH_H} and still read May 4 and October 8.</p></section>
+</article>'''
+    page(path, title, desc, body, [("/", "Home"), (path, "Frost probability dates")],
+         [article(h1, path, published=DEPTH_REFRESH), faq_ld(faqs)], lastmod=DEPTH_REFRESH)
+
+def zone_vs_frost_guide(cities):
+    """USDA zone is winter cold. Frost date is a spring and fall median. Worked city pairs."""
+    path = "/guides/usda-zone-vs-frost-date/"
+    msp = lookup_city(cities, "MN", "minneapolis")
+    anc = lookup_city(cities, "AK", "anchorage")
+    chi = lookup_city(cities, "IL", "chicago")
+    den = lookup_city(cities, "CO", "denver")
+    bham = lookup_city(cities, "AL", "birmingham")
+    hsv = lookup_city(cities, "AL", "huntsville")
+    h1 = "A USDA zone is not your frost date"
+    title = "USDA zone vs frost date: they are not the same"
+    desc = "USDA zone is winter cold. A frost date is a spring or fall median. Minneapolis and Anchorage share zone 5a and not a date."
+    faqs = [
+        ("Does my USDA zone tell me when to plant tomatoes?",
+         "No. The 2023 USDA zone is the average annual extreme minimum temperature. Tomato timing comes from a frost date plus an extension offset, not from the zone number."),
+        ("Can two cities share a zone and not a frost date?",
+         f"Yes. Minneapolis and Anchorage are both zone 5a on this site. Minneapolis's median last 32°F freeze is {spring50(msp)}. Anchorage's is {spring50(anc)}."),
+        ("Where do I look up the frost date?",
+         "Open a city page. The headline date is NOAA's 50 percent last spring freeze at 32°F at the nearest station with a frost product."),
+    ]
+    body = f'''<article class="prose wide"><h1>{E(h1)}</h1>
+<p class="byline">By {BRAND}. Published {DEPTH_REFRESH_H}.</p>
+<div class="answer"><p>A USDA hardiness zone is the average annual extreme minimum temperature, in 5°F bands on the 2023 map. A frost date on this site is a NOAA 1991 to 2020 median for a spring or fall freeze at one station. Nurseries use the zone for which perennial plants can take a typical winter. Gardeners use the frost date, plus an extension offset, for when tender vegetables can go out.</p></div>
+<p class="note">Zone source: <a href="{PHZM}" rel="nofollow noopener">USDA Plant Hardiness Zone Map</a>. Frost dates: <a href="{NOAA_HOME}" rel="nofollow noopener">NOAA NCEI 1991 to 2020 climate normals</a>. Neither number is a forecast.</p>
+<h2>Two questions, two maps</h2>
+<p>The zone answers: how cold does a typical winter get here? The frost date answers: around which spring day does the last 32°F freeze usually fall, and around which fall day does the first one usually arrive? A city can have a mild winter minimum and still freeze in April. A city can share a winter band with another city and thaw weeks apart.</p>
+<p>On this site the zone is the 2023 map value for the ZIP whose centroid is nearest the Census city point. The frost date is the nearest NOAA station with a frost product. Those two matches can even use different distances. The city page prints both.</p>
+<h2>Same zone, different spring medians</h2>
+<div class="tablewrap"><table class="list"><thead><tr><th>City</th><th>USDA zone</th><th>Last spring 32°F</th><th>First fall 32°F</th><th>Growing season</th></tr></thead><tbody>
+<tr><td><a href="/mn/minneapolis/">Minneapolis, Minnesota</a></td><td>{E(msp.get("zone") or "")}</td><td>{E(spring50(msp))}</td><td>{E(fall50(msp) or "Not computed")}</td><td>{season_days(msp)} days</td></tr>
+<tr><td><a href="/ak/anchorage/">Anchorage, Alaska</a></td><td>{E(anc.get("zone") or "")}</td><td>{E(spring50(anc))}</td><td>{E(fall50(anc) or "Not computed")}</td><td>{season_days(anc)} days</td></tr>
+<tr><td><a href="/il/chicago/">Chicago, Illinois</a></td><td>{E(chi.get("zone") or "")}</td><td>{E(spring50(chi))}</td><td>{E(fall50(chi) or "Not computed")}</td><td>{season_days(chi)} days</td></tr>
+<tr><td><a href="/co/denver/">Denver, Colorado</a></td><td>{E(den.get("zone") or "")}</td><td>{E(spring50(den))}</td><td>{E(fall50(den) or "Not computed")}</td><td>{season_days(den)} days</td></tr>
+<tr><td><a href="/al/birmingham/">Birmingham, Alabama</a></td><td>{E(bham.get("zone") or "")}</td><td>{E(spring50(bham))}</td><td>{E(fall50(bham) or "Not computed")}</td><td>{season_days(bham)} days</td></tr>
+<tr><td><a href="/al/huntsville/">Huntsville, Alabama</a></td><td>{E(hsv.get("zone") or "")}</td><td>{E(spring50(hsv))}</td><td>{E(fall50(hsv) or "Not computed")}</td><td>{season_days(hsv)} days</td></tr>
+</tbody></table></div>
+<p>Minneapolis and Anchorage share zone {E(msp.get("zone"))}, a winter minimum of {E(msp.get("zone_range") or "")}°F. Their median last spring 32°F freezes are {E(spring50(msp))} and {E(spring50(anc))}. Chicago and Denver share zone {E(chi.get("zone"))}. Their spring medians are {E(spring50(chi))} and {E(spring50(den))}. Elevation is why those Front Range and lakeshore dates are not close. Birmingham and Huntsville share zone {E(bham.get("zone"))} on this site. Their spring medians are {E(spring50(bham))} and {E(spring50(hsv))}.</p>
+<p>A zone page on this site lists the cities in that band and the spread of their NOAA dates. It does not invent one frost date for the zone. <a href="/zones/5a/">Zone 5a</a> and <a href="/zones/6a/">zone 6a</a> are the worked lists for the pairs above.</p>
+<h2>What to do with each number</h2>
+<ol>
+<li>Use the zone when a plant tag says "hardy to zone 6" or similar. That is winter survival, not a sowing day.</li>
+<li>Use the city frost date when a seed packet says "after the last frost." Read the 50 percent date and the later 10 percent date.</li>
+<li>If your state has a transcribed extension calendar on this site, use that page's offsets. Otherwise follow that state's cooperative extension, counted from the frost date, not from the zone.</li>
+<li>If a freeze is forecast this week, use the forecast. Neither the zone nor the median is tonight's warning.</li>
+</ol>
+{related_reads([
+    ("/mn/minneapolis/", "Minneapolis frost dates", f"Zone {msp.get('zone')}. Median last 32°F freeze {spring50(msp)}."),
+    ("/ak/anchorage/", "Anchorage frost dates", f"Zone {anc.get('zone')}. Median last 32°F freeze {spring50(anc)}."),
+    ("/il/chicago/", "Chicago frost dates", f"Zone {chi.get('zone')}. Median last 32°F freeze {spring50(chi)}."),
+    ("/co/denver/", "Denver frost dates", f"Zone {den.get('zone')}. Median last 32°F freeze {spring50(den)}."),
+])}
+{faq_html(faqs)}
+<section class="sources"><h2>Sources</h2><ul>
+<li><a href="{PHZM}" rel="nofollow noopener">2023 USDA Plant Hardiness Zone Map</a></li>
+<li><a href="{PRISM}" rel="nofollow noopener">PRISM Climate Group, 2023 ZIP code zone tables</a></li>
+<li><a href="{NOAA_HOME}" rel="nofollow noopener">NOAA NCEI U.S. Climate Normals 1991 to 2020</a></li>
+</ul>
+<p class="note">City figures are the same station cache every city page cites, retrieved {PUBLISHED_H}. Zone values are the 2023 map ZIP matches already printed on those city pages.</p></section>
+</article>'''
+    page(path, title, desc, body, [("/", "Home"), (path, "Zone versus frost date")],
+         [article(h1, path, published=DEPTH_REFRESH), faq_ld(faqs)], lastmod=DEPTH_REFRESH)
+
 def legal_pages():
-    simple("/about/", f"About {BRAND}", "What Which Frost is, and how frost dates and planting notes are chosen.",
-           f"About {BRAND}", f'''<p class="byline">By {BRAND}. Last verified {PUBLISHED_H}.</p>
-<p>Which Frost is an independent reference for the last spring freeze and the first fall freeze in large U.S. cities, plus a planting calendar where a state extension has published timing we can cite.</p>
-<h2>What we publish</h2><p>Every city page names one NOAA station, the 1991 to 2020 normals, and the distance from the city center. If NOAA did not compute a date, the page says so. We do not fill a gap with a guess.</p>
-<h2>What we leave out</h2><p>We do not publish a vegetable date unless it comes from that state's cooperative extension. Many states are still open. See <a href="/methodology/">sources and methods</a>.</p>
-<p>Something look wrong? <a href="/contact/">Tell us</a> and we will re check the station file.</p>''', "About")
+    simple("/about/", f"About {BRAND}", "What Which Frost is, who it is for, and how frost dates and planting notes are chosen.",
+           f"About {BRAND}", f'''<p class="byline">By {BRAND}. Last verified {DEPTH_REFRESH_H}.</p>
+<p>Which Frost is a reference for people who need a frost date they can check. Open a city, read the NOAA station, then decide whether the median is cautious enough for the plants in the ground.</p>
+<p>The site covers 341 incorporated U.S. places with a 2024 Census population of at least 100,000, when a NOAA frost product station sits within 50 miles of the city center. Smaller towns are not on the list. Six states have no city page in this build. Honolulu is omitted because the airport station has no computed 32°F date and the nearest computed date is about 110 miles away.</p>
+<h2>Who the site is for</h2>
+<p>If you want tonight's freeze warning, this is the wrong site. Use Weather.gov. If you want the long term median last spring freeze, the median first fall freeze, the 10 and 90 percent dates, the USDA hardiness zone for the nearest ZIP, and a planting calendar only where a state extension chart was transcribed, that is the job here.</p>
+<p>We would rather print "not computed" than invent a 32°F date for Miami or Los Angeles. We would rather leave a state's vegetable calendar blank than copy a national chart that no extension office published.</p>
+<h2>How a page is researched</h2>
+<p>Frost dates come from <a href="{NOAA_HOME}" rel="nofollow noopener">NOAA NCEI U.S. Climate Normals for 1991 to 2020</a>. The station files used on this site were retrieved {PUBLISHED_H}. A city is matched to the nearest station with a frost product, using the Census Bureau 2024 Gazetteer city point. We do not blend two stations. The page names the station id, the distance, the elevation NOAA published, the years used, and the completeness flag.</p>
+<p>Hardiness zones are the 2023 USDA Plant Hardiness Zone Map, read from the PRISM ZIP tables for the ZIP whose centroid is nearest the city center. A neighborhood can sit in a different zone. We do not redraw the map.</p>
+<p>Planting dates appear only after a named extension publication has been transcribed. Colorado uses CSU Extension GardenNotes #720. Georgia uses University of Georgia Extension Circular 943 as a middle Georgia baseline. New Hampshire uses the UNH Extension vegetable timing fact sheet. Other states say the calendar is not transcribed. Guides that discuss tomatoes, frost cloth, or freeze warnings cite the extension or NWS page they opened.</p>
+<h2>What last verified means</h2>
+<p>The byline date is the day that page was last checked against the source named on it. It is not the build clock. City frost dates still rest on the {PUBLISHED_H} station retrieval unless a later note on the methodology page says a product page was reopened and the dates were left unchanged.</p>
+<h2>What we will not do</h2>
+<p>We will not present a median as a forecast. We will not give legal, insurance, or personalized agricultural advice. We will not invent a date NOAA did not compute.</p>
+<p>Something look wrong? <a href="/contact/">Tell us</a> and we will re check the station file. See <a href="/methodology/">sources and methods</a>.</p>''', "About",
+           lastmod=DEPTH_REFRESH, published=PUBLISHED, modified=DEPTH_REFRESH)
     simple("/methodology/", "Which frost date: sources and methods",
            "How Which Frost picks a NOAA station, reads frost probability dates, assigns a USDA zone, and copies extension planting dates.",
            "Sources and methods", f'''<p class="byline">By {BRAND}. Station files retrieved {PUBLISHED_H}. NCEI product page checked again {PROTECT_GUIDE_PUBLISHED_H}.</p>
@@ -1931,6 +2338,8 @@ def extras(cities):
              "", "## Start", f"- {url('/')}", f"- {url('/states/')}", f"- {url('/zones/')}", f"- {url('/methodology/')}",
              f"- {url('/guides/hard-freeze-vs-frost/')} Hard freeze, frost, and a freeze warning",
              f"- {url('/guides/protect-plants-from-frost/')} How to protect plants from frost",
+             f"- {url('/guides/how-to-read-frost-probability-dates/')} How to read 10, 50, and 90 percent frost dates",
+             f"- {url('/guides/usda-zone-vs-frost-date/')} USDA zone versus frost date",
 
              "", "## States"]
     states = sorted(set(c["st"] for c in cities))
@@ -1940,7 +2349,10 @@ def extras(cities):
     lines.append("## Zones")
     for z in sorted(set(c["zone"] for c in cities if c.get("zone")), key=lambda z: (int(z[:-1]), z[-1])):
         lines.append(f"- {url('/zones/' + z + '/')}")
-    lines += ["", "## Guides", f"- {url('/guides/when-to-plant-tomatoes/')} When to plant tomatoes after your last frost"]
+    lines += ["", "## Guides",
+              f"- {url('/guides/when-to-plant-tomatoes/')} When to plant tomatoes after your last frost",
+              f"- {url('/guides/how-to-read-frost-probability-dates/')} How to read 10, 50, and 90 percent frost dates",
+              f"- {url('/guides/usda-zone-vs-frost-date/')} USDA zone versus frost date"]
     lines += ["", "## Cities", "City pages use /{state}/{city}/ with the state postal code."]
     for c in sorted(cities, key=lambda c: (c["st"], c["name"])):
         lines.append(f"- {url('/' + c['st'].lower() + '/' + c['slug'] + '/')} {c['name']}, {US[c['st']]}")
@@ -2001,6 +2413,8 @@ def main():
     tomato_guide_page(cities)
     hard_freeze_guide(cities)
     protect_plants_guide(cities)
+    probability_guide_page(cities)
+    zone_vs_frost_guide(cities)
     legal_pages()
     not_found()
     extras(cities)
