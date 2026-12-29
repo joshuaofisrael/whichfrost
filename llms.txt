@@ -9,6 +9,8 @@
 - https://whichfrost.com/methodology/
 - https://whichfrost.com/guides/hard-freeze-vs-frost/ Hard freeze, frost, and a freeze warning
 - https://whichfrost.com/guides/protect-plants-from-frost/ How to protect plants from frost
+- https://whichfrost.com/guides/how-to-read-frost-probability-dates/ How to read 10, 50, and 90 percent frost dates
+- https://whichfrost.com/guides/usda-zone-vs-frost-date/ USDA zone versus frost date
 
 ## States
 - https://whichfrost.com/states/ak/ Alaska
@@ -76,6 +78,8 @@
 
 ## Guides
 - https://whichfrost.com/guides/when-to-plant-tomatoes/ When to plant tomatoes after your last frost
+- https://whichfrost.com/guides/how-to-read-frost-probability-dates/ How to read 10, 50, and 90 percent frost dates
+- https://whichfrost.com/guides/usda-zone-vs-frost-date/ USDA zone versus frost date
 
 ## Cities
 City pages use /{state}/{city}/ with the state postal code.

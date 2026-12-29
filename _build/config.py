@@ -43,6 +43,10 @@ FROST_HERO = "/assets/images/frost-covered-lawn-dawn.webp"
 PROTECT_GUIDE_PUBLISHED = "2026-11-21"
 PROTECT_GUIDE_PUBLISHED_H = "21 Nov 2026"
 PROTECT_HERO = "/assets/images/frost-cloth-garden-bed.webp"
+# City, state, and About pages gained station-specific reading notes on this day.
+# New guides on probability dates and USDA zone versus frost date use the same day.
+DEPTH_REFRESH = "2026-12-29"
+DEPTH_REFRESH_H = "29 Dec 2026"
 INDEXNOW_KEY = "c4e1a9b27f6d8043e5a1c8d09b2f74e6"
 # Google AdSense publisher id. Head script + meta only; no ad units in v1.
 ADSENSE_PUB = "ca-pub-5681559774142917"
