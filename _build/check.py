@@ -180,6 +180,32 @@ for c in cities:
             fail(f"springmissing {rel}")
     if 'type="FAQPage"' not in raw and '"FAQPage"' not in raw:
         fail(f"nofaq {rel}")
+    # Structured lookup pages (ZIP + city intent URLs) must exist as real HTML.
+    for sub in ("last-frost", "first-frost", "planting"):
+        sub_rel = os.path.join(c["st"].lower(), c["slug"], sub, "index.html")
+        if not os.path.isfile(os.path.join(ROOT, sub_rel)):
+            fail(f"missinglookup {sub_rel}")
+    if c.get("zip"):
+        for sub in ("last-frost", "first-frost"):
+            zrel = os.path.join("zip", c["zip"], sub, "index.html")
+            zpath = os.path.join(ROOT, zrel)
+            if not os.path.isfile(zpath):
+                fail(f"missingzip {zrel}")
+            else:
+                zraw = open(zpath, encoding="utf-8").read()
+                if sid not in zraw:
+                    fail(f"zipnostation {zrel}")
+                if f'<link rel="canonical" href="https://whichfrost.com/zip/{c["zip"]}/{sub}/">' not in zraw:
+                    fail(f"zipcanonical {zrel}")
+if not os.path.isfile(os.path.join(ROOT, "zip", "index.html")):
+    fail("missingzipindex")
+indexnow = os.path.join(ROOT, "c4e1a9b27f6d8043e5a1c8d09b2f74e6.txt")
+if not os.path.isfile(indexnow):
+    fail("indexnowkey")
+else:
+    key = open(indexnow, encoding="utf-8").read().strip()
+    if key != "c4e1a9b27f6d8043e5a1c8d09b2f74e6":
+        fail(f"indexnowkeyvalue {key}")
 
 need = [("tx", "austin"), ("co", "denver"), ("ga", "atlanta"), ("il", "chicago"), ("mn", "minneapolis"),
         ("or", "portland"), ("wa", "seattle"), ("ny", "new-york"), ("ma", "boston"), ("pa", "philadelphia"),

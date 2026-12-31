@@ -47,13 +47,19 @@ def visible(raw):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
 
 def needs_source(rel):
-    if rel in ("methodology/index.html",):
+    if rel in ("methodology/index.html", "zip/index.html"):
         return True
     parts = rel.split("/")
     # /tx/austin/index.html or states/tx or zones/7b
-    if len(parts) == 3 and parts[0] not in ("states", "zones", "contact", "about") and parts[2] == "index.html":
+    if len(parts) == 3 and parts[0] not in ("states", "zones", "contact", "about", "zip") and parts[2] == "index.html":
         return True
     if len(parts) == 3 and parts[0] in ("states", "zones"):
+        return True
+    # /tx/austin/last-frost|first-frost|planting/index.html
+    if len(parts) == 4 and parts[3] == "index.html" and parts[2] in ("last-frost", "first-frost", "planting"):
+        return True
+    # /zip/02127/last-frost|first-frost/index.html
+    if len(parts) == 4 and parts[0] == "zip" and parts[3] == "index.html" and parts[2] in ("last-frost", "first-frost"):
         return True
     return False
 

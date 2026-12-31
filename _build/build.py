@@ -17,8 +17,11 @@ from config import (SITE_INDEXABLE, BRAND, DOMAIN, BASE_URL, PUBLISHED, PUBLISHE
                     TOMATO_GUIDE_PUBLISHED, TOMATO_GUIDE_PUBLISHED_H, ADSENSE_PUB,
                     ANCHORAGE_REFRESH, ANCHORAGE_REFRESH_H,
                     HARD_FREEZE_GUIDE_PUBLISHED, HARD_FREEZE_GUIDE_PUBLISHED_H, FROST_HERO,
-                    PROTECT_GUIDE_PUBLISHED, PROTECT_GUIDE_PUBLISHED_H, PROTECT_HERO)
+                    PROTECT_GUIDE_PUBLISHED, PROTECT_GUIDE_PUBLISHED_H, PROTECT_HERO,
+                    ZIP_PAGES_PUBLISHED, ZIP_PAGES_PUBLISHED_H,
+                    PLANTING_PAGES_PUBLISHED, PLANTING_PAGES_PUBLISHED_H)
 from planting import SOURCES, GA_SOURCE, GA_MONTHS, offset_rows
+import lookup_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "_build", "cache")
@@ -271,7 +274,7 @@ def page(path, title, desc, body, crumbs=None, schemas=None, noindex=False, lega
         beacon = "<!-- cf-beacon: added when SITE_INDEXABLE is true -->"
         ga4 = ""
         adsense = ""
-    nav = [("Home", "/"), ("States", "/states/"), ("Zones", "/zones/"), ("Sources", "/methodology/")]
+    nav = [("Home", "/"), ("States", "/states/"), ("ZIP", "/zip/"), ("Zones", "/zones/"), ("Sources", "/methodology/")]
     nav_html = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if nav_current == href else "") + f">{label}</a>"
         for label, href in nav)
@@ -748,13 +751,12 @@ def city_page(city, cities):
 {planting_block(city, cities)}
 {end_related}
 <h2>More pages</h2>
-<p>Other {E(state)} cities: {sib_html}. Neighboring states: {oth_html}. This state: <a href="/states/{st.lower()}/">{E(state)}</a>. <a href="/states/">All states</a>. <a href="/zones/">All zones</a>. Forecast words for the 36°F, 32°F, and 28°F columns: <a href="/guides/hard-freeze-vs-frost/">hard freeze, frost, and a freeze warning</a>.</p>
+<p>Last frost: <a href="{path}last-frost/">last frost in {E(name)}</a>. First frost: <a href="{path}first-frost/">first frost in {E(name)}</a>. Spring planting: <a href="{path}planting/">planting dates in {E(name)}</a>.{(" ZIP: <a href=\"/zip/" + E(city["zip"]) + "/last-frost/\">last frost for ZIP " + E(city["zip"]) + "</a>, <a href=\"/zip/" + E(city["zip"]) + "/first-frost/\">first frost for ZIP " + E(city["zip"]) + "</a>.") if city.get("zip") else ""}</p>
+<p>Other {E(state)} cities: {sib_html}. Neighboring states: {oth_html}. This state: <a href="/states/{st.lower()}/">{E(state)}</a>. <a href="/states/">All states</a>. <a href="/zip/">Frost dates by ZIP</a>. <a href="/zones/">All zones</a>. Forecast words for the 36°F, 32°F, and 28°F columns: <a href="/guides/hard-freeze-vs-frost/">hard freeze, frost, and a freeze warning</a>.</p>
 {faq_html(faqs)}
 <section class="sources"><h2>Sources</h2><ul>{src_html}</ul>
 <p class="note">{source_note}</p></section>
 </article>'''
-    # zone_bit already contains an anchor and was not escaped as a whole. lead uses E() except zone_bit which is inserted raw inside a <p> that started after escaped text.
-    # The paragraph above mixes escaped and raw. zone_bit is safe (we built it). Fix: the sentence "USDA zone..." is inside a <p> with zone_bit unescaped. Good.
     crumbs = [("/", "Home"), (f"/states/{st.lower()}/", state), (path, name)]
     if is_anchorage:
         modified = ANCHORAGE_REFRESH
@@ -1503,17 +1505,31 @@ def home(cities):
          "NOAA National Centers for Environmental Information, U.S. Climate Normals for 1991 to 2020, at the nearest station that publishes a frost product, within 50 miles of the city center. Hardiness zones are the 2023 USDA map, via the PRISM ZIP code tables. Planting dates are transcribed only from the state extension page named on the city."),
         ("Why is a city missing?",
          "v1 includes incorporated places with a 2024 population of at least 100,000 when a frost product station is within 50 miles. Smaller cities, and Honolulu, are not in this build. Honolulu's airport station does not have a computed 32°F date. Delaware, Hawaii, Maine, Vermont, West Virginia, and Wyoming have no page for that reason."),
+        ("Can I look up a frost date by ZIP code?",
+         "Yes. Each large city page has a zoned ZIP. Open Frost dates by ZIP for last spring freeze and first fall freeze pages that reuse that city's NOAA station. Which Frost does not invent a separate ZIP frost model."),
     ]
+    zip_feats = []
+    for key in featured_keys[:8]:
+        c = index.get(key)
+        if c and c.get("zip"):
+            sp = spring50(c) or "not computed"
+            zip_feats.append(
+                f'<li><a href="/zip/{E(c["zip"])}/last-frost/">ZIP {E(c["zip"])}</a> '
+                f'({E(c["name"])}): last 32°F {E(sp)}</li>')
     body = f'''<article><section class="hero"><h1>Frost dates and a planting calendar for U.S. cities</h1>
 <p class="answer">Average last spring and first fall freeze dates at 32°F, from NOAA 1991 to 2020 climate normals, for {len(cities)} of the largest U.S. cities. Each page names the weather station, the USDA hardiness zone, and a planting calendar only where that state's cooperative extension published timing we transcribed.</p>
-<p class="btnrow"><a class="btn" href="#find">Find a city</a> <a class="btn alt" href="/methodology/">Sources and methods</a></p></section>
+<p class="btnrow"><a class="btn" href="#find">Find a city</a> <a class="btn alt" href="/zip/">Frost dates by ZIP</a> <a class="btn alt" href="/methodology/">Sources and methods</a></p></section>
 <h2 id="find">Find a city</h2>
 <form class="search" role="search" action="/states/" method="get"><label for="city-q">City or state</label>
 <input id="city-q" name="q" type="search" autocomplete="off" placeholder="Austin, Denver, Miami" enterkeyhint="search"></form>
 <ul class="results" id="city-results"></ul>
-<noscript><p>Search uses JavaScript. The state list below works without it.</p></noscript>
+<noscript><p>Search uses JavaScript. The state list and <a href="/zip/">ZIP list</a> below work without it.</p></noscript>
 <h2>How a frost date works</h2>
 <p>NOAA's spring probability date is the chance the last freeze happens on or after that day. The fall date is the chance the first freeze happens on or before that day. The 50 percent date is the median. The 10 percent spring date is later, and it is the more cautious planting marker. A date on this site is not a forecast, and a cold spring can still freeze after it.</p>
+<h2>Frost dates by ZIP</h2>
+<p>Each ZIP page prints the last spring freeze or first fall freeze from the NOAA station used for that ZIP's city. HTML pages, not a JavaScript-only lookup.</p>
+<ul class="cols">{"".join(zip_feats)}</ul>
+<p><a href="/zip/">All ZIP frost date pages</a>.</p>
 <h2>States</h2><ul class="cols">{"".join(state_links)}</ul>
 <p class="note">No city page in this build for {E(", ".join(missing))}. Those states have no incorporated place of 100,000 people within 50 miles of a station with a published frost product, or, for Hawaii, the Honolulu airport station did not get a computed 32°F date.</p>
 <h2>Large cities</h2><ul class="cols">{"".join(feats)}</ul>
@@ -1813,6 +1829,8 @@ def legal_pages():
 <p>Incorporated places in the Census Bureau Population Estimates Program file sub-est2024, population at least 100,000 in the 2024 estimate. Census place names that are consolidated governments are shown under the common city name, and the census name is printed on the page. Urban Honolulu is omitted: Honolulu International Airport does not have a computed 32°F date (flag Y), and the nearest station that does is about 110 miles away, on Maui.</p>
 <h2>Hardiness zones</h2>
 <p>The zone is the 2023 USDA Plant Hardiness Zone Map value for the ZIP code whose centroid is nearest the city center, from the PRISM Climate Group ZIP tables and the Census 2024 ZCTA gazetteer. The match has to be within 30 miles or we leave the zone off. A neighborhood can sit in a different zone. We do not redraw the map.</p>
+<h2>ZIP frost pages</h2>
+<p>Published {ZIP_PAGES_PUBLISHED_H}. For each city, the same zoned ZIP gets a last-frost page and a first-frost page under <a href="/zip/">/zip/</a>. Those pages reuse the city's NOAA station. They do not invent a second frost date for the ZIP. City pages also have dedicated <code>last-frost</code>, <code>first-frost</code>, and <code>planting</code> URLs that keep the existing <code>/{{state}}/{{city}}/</code> address as the main city page.</p>
 <h2>Planting calendars</h2>
 <p>Colorado uses CSU Extension GardenNotes #720 (reviewed September 2024). Offsets are counted from the city's NOAA 50 percent last spring freeze. Soil temperature rules in that guide are not turned into dates, because we do not have those soil normals.</p>
 <p>Georgia uses University of Georgia Extension Circular 943 (full review 10 March 2026), as the middle Georgia calendar. The north and south adjustments in that circular are quoted. They are not applied as a new set of dates.</p>
@@ -1927,8 +1945,8 @@ def extras(cities):
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(locs) + "\n</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(xml)
     lines = [f"# {BRAND}", "",
-             f"> Which Frost ({DOMAIN}) lists median last spring and first fall frost dates for {len(cities)} large U.S. cities, from NOAA NCEI 1991 to 2020 climate normals, with USDA hardiness zones and state extension planting notes where transcribed. Last verified {PUBLISHED_H}.",
-             "", "## Start", f"- {url('/')}", f"- {url('/states/')}", f"- {url('/zones/')}", f"- {url('/methodology/')}",
+             f"> Which Frost ({DOMAIN}) lists median last spring and first fall frost dates for {len(cities)} large U.S. cities, from NOAA NCEI 1991 to 2020 climate normals, with USDA hardiness zones, ZIP frost lookups, and state extension planting notes where transcribed. Last verified {ZIP_PAGES_PUBLISHED_H}.",
+             "", "## Start", f"- {url('/')}", f"- {url('/states/')}", f"- {url('/zip/')}", f"- {url('/zones/')}", f"- {url('/methodology/')}",
              f"- {url('/guides/hard-freeze-vs-frost/')} Hard freeze, frost, and a freeze warning",
              f"- {url('/guides/protect-plants-from-frost/')} How to protect plants from frost",
 
@@ -1941,11 +1959,20 @@ def extras(cities):
     for z in sorted(set(c["zone"] for c in cities if c.get("zone")), key=lambda z: (int(z[:-1]), z[-1])):
         lines.append(f"- {url('/zones/' + z + '/')}")
     lines += ["", "## Guides", f"- {url('/guides/when-to-plant-tomatoes/')} When to plant tomatoes after your last frost"]
-    lines += ["", "## Cities", "City pages use /{state}/{city}/ with the state postal code."]
+    lines += ["", "## ZIP frost pages", "Last and first frost by zoned ZIP: /zip/{zip}/last-frost/ and /zip/{zip}/first-frost/."]
+    for c in sorted((x for x in cities if x.get("zip")), key=lambda c: c["zip"]):
+        lines.append(f"- {url('/zip/' + c['zip'] + '/last-frost/')} ZIP {c['zip']} last frost ({c['name']}, {US[c['st']]})")
+        lines.append(f"- {url('/zip/' + c['zip'] + '/first-frost/')} ZIP {c['zip']} first frost")
+    lines += ["", "## Cities", "City pages use /{state}/{city}/ with the state postal code. Also /last-frost/, /first-frost/, and /planting/ under each city."]
     for c in sorted(cities, key=lambda c: (c["st"], c["name"])):
-        lines.append(f"- {url('/' + c['st'].lower() + '/' + c['slug'] + '/')} {c['name']}, {US[c['st']]}")
+        base = f"/{c['st'].lower()}/{c['slug']}/"
+        lines.append(f"- {url(base)} {c['name']}, {US[c['st']]}")
+        lines.append(f"- {url(base + 'last-frost/')} last frost")
+        lines.append(f"- {url(base + 'first-frost/')} first frost")
+        lines.append(f"- {url(base + 'planting/')} spring planting")
     open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(lines) + "\n")
-    slim = [{"n": c["name"], "s": US[c["st"]], "a": c["st"], "u": f"/{c['st'].lower()}/{c['slug']}/", "z": c.get("zone") or ""} for c in cities]
+    slim = [{"n": c["name"], "s": US[c["st"]], "a": c["st"], "u": f"/{c['st'].lower()}/{c['slug']}/",
+             "z": c.get("zone") or "", "zip": c.get("zip") or ""} for c in cities]
     json.dump(slim, open(os.path.join(ROOT, "assets", "cities.json"), "w"), separators=(",", ":"))
     make_images()
     cfg = "exclude: [README.md, LAUNCH-NOTES.md, _build, .gitignore, indexnow.sh]\n"
@@ -1996,6 +2023,7 @@ def main():
         zone_page(z, group)
     for c in cities:
         city_page(c, cities)
+    lookup_pages.build_all_lookup_pages(cities)
     growing_season_page(cities)
     no_computed_frost_page(cities)
     tomato_guide_page(cities)
