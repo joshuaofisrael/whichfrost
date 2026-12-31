@@ -25,6 +25,8 @@ The city and station cache is `_build/cache/` (retrieved 16 Nov 2026). Rebuild H
 ## What v1 contains
 
 - 341 city pages at `/{st}/{city}/` for incorporated places of at least 100,000 people (Census 2024) whose nearest frost product station is within 50 miles.
+- Per-city intent URLs that keep the same city root: `/{st}/{city}/last-frost/`, `/{st}/{city}/first-frost/`, and `/{st}/{city}/planting/` (NOAA spring markers; extension crop lists only where transcribed).
+- ZIP frost lookups at `/zip/{zip}/last-frost/` and `/zip/{zip}/first-frost/` for each city's zoned ZIP, plus `/zip/`. Same NOAA station as the city page; no invented ZIP frost model.
 - 45 state hubs, a state index, 15 USDA zone pages with a "what to plant now" section, home search, FAQPage schema, sitemap, robots (including the AI crawlers), llms.txt, IndexNow key file.
 - Planting calendars transcribed from CSU Extension GardenNotes #720 (Colorado), UGA Extension Circular 943 (Georgia, middle Georgia baseline), and the UNH Extension vegetable fact sheet (New Hampshire). Other states say the calendar is not transcribed.
 

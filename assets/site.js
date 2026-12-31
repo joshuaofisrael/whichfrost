@@ -32,12 +32,18 @@
     var n = 0;
     for (var i = 0; i < cities.length; i++) {
       var c = cities[i];
-      if ((c.n + " " + c.s + " " + c.a).toLowerCase().indexOf(v) === -1) continue;
+      var hay = (c.n + " " + c.s + " " + c.a + " " + (c.zip || "")).toLowerCase();
+      if (hay.indexOf(v) === -1) continue;
       var li = document.createElement("li");
       var a = document.createElement("a");
       a.href = c.u;
       a.textContent = c.n + ", " + c.s;
       li.appendChild(a);
+      if (c.zip) {
+        var zp = document.createElement("span");
+        zp.textContent = " · ZIP " + c.zip;
+        li.appendChild(zp);
+      }
       if (c.z) {
         var sp = document.createElement("span");
         sp.textContent = " · zone " + c.z;

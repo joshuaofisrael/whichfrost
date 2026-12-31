@@ -43,6 +43,12 @@ FROST_HERO = "/assets/images/frost-covered-lawn-dawn.webp"
 PROTECT_GUIDE_PUBLISHED = "2026-11-21"
 PROTECT_GUIDE_PUBLISHED_H = "21 Nov 2026"
 PROTECT_HERO = "/assets/images/frost-cloth-garden-bed.webp"
+# ZIP first/last freeze pages and per-city spring planting pages (31 Dec 2026).
+# Publish date is the day these URL families went live; not the build clock.
+ZIP_PAGES_PUBLISHED = "2026-12-31"
+ZIP_PAGES_PUBLISHED_H = "31 Dec 2026"
+PLANTING_PAGES_PUBLISHED = "2026-12-31"
+PLANTING_PAGES_PUBLISHED_H = "31 Dec 2026"
 INDEXNOW_KEY = "c4e1a9b27f6d8043e5a1c8d09b2f74e6"
 # Google AdSense publisher id. Head script + meta only; no ad units in v1.
 ADSENSE_PUB = "ca-pub-5681559774142917"
