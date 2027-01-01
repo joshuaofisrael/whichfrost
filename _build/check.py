@@ -83,20 +83,27 @@ for f in files:
                 fail("404-indexable")
         elif "noindex" in raw and not _thin_rel(rel):
             fail(f"noindex {rel}")
-        if "static.cloudflareinsights.com/beacon.min.js" not in raw:
-            fail(f"nobeacon {rel}")
+        # Beacon and gtag scripts must be loaders only (requested after Allow), not static embeds.
+        if "wfLoadBeacon" not in raw:
+            fail(f"nobeaconloader {rel}")
+        if "static.cloudflareinsights.com/beacon.min.js" in raw and "wfLoadBeacon" not in raw:
+            fail(f"staticbeacon {rel}")
         if "wfLoadGA4" not in raw or "https://www.googletagmanager.com/gtag/js?id=" not in raw:
             fail(f"noga4 {rel}")
         if "gtag('consent', 'default'" not in raw or "'analytics_storage': 'denied'" not in raw:
             fail(f"noconsent {rel}")
         if 'src="/assets/consent.js' not in raw:
             fail(f"noconsentjs {rel}")
+        if "page_location" not in raw or "wfPageLocation" not in raw:
+            fail(f"nopagelocationstrip {rel}")
         if GA4_OK and GA4_ID not in raw:
             fail(f"ga4missing {rel}")
+        if "pagead2.googlesyndication.com" in raw or "adsbygoogle" in raw:
+            fail(f"adsensepresent {rel}")
     else:
         if "noindex" not in raw:
             fail(f"preview-missing-noindex {rel}")
-        if "wfLoadGA4" in raw or "static.cloudflareinsights.com/beacon.min.js" in raw:
+        if "wfLoadGA4" in raw or "wfLoadBeacon" in raw or "static.cloudflareinsights.com/beacon.min.js" in raw:
             fail(f"preview-analytics {rel}")
     if "—" in raw or "–" in raw:
         fail(f"dash {rel}")

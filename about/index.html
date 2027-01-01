@@ -11,7 +11,7 @@
 <h2>What we publish</h2><p>Every city page names one NOAA station, the 1991 to 2020 normals, and the distance from the city center. If NOAA did not compute a date, the page says so. We do not fill a gap with a guess.</p>
 <h2>What we leave out</h2><p>We do not publish a vegetable date unless it comes from that state's cooperative extension. Many states are still open. See <a href="/methodology/">sources and methods</a>.</p>
 <p>Something look wrong? <a href="/contact/">Tell us</a> and we will re check the station file.</p></article><!-- ad-slot: below-content (reserved; no ad code) --></main>
-<footer class="site"><div class="wrap"><p class="fbrand"><strong>Which Frost</strong>: Which Frost lists median last and first frost dates for U.S. cities from NOAA climate normals, with the USDA hardiness zone and a planting calendar only where a state extension page was transcribed. These are long term averages, not a forecast.</p>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>Which Frost</strong>: Which Frost lists median last and first frost dates for U.S. cities from NOAA climate normals, with the USDA hardiness zone and a planting calendar only where a state extension page was transcribed. These are long-term climate estimates, not a forecast and not a guarantee for this year.</p>
 <p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/image-policy/">Image policy</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/contact/">Contact</a> | <a href="/privacy/#cookies" id="cookie-settings">Cookie settings</a></p>
 </div></footer>
 <script src="/assets/site.js?v=1" defer></script><script id="ga4-loader">
@@ -27,6 +27,10 @@ gtag('consent', 'default', {
 gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
 window.WF_GA4_ID = "G-31Y999EGZ5";
+window.WF_CF_BEACON = "eac63f2b5dbc4539a2d95249baab6472";
+window.wfPageLocation = function () {
+  try { return location.origin + location.pathname; } catch (e) { return undefined; }
+};
 window.wfLoadGA4 = function () {
   var id = window.WF_GA4_ID || '';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
@@ -37,8 +41,21 @@ window.wfLoadGA4 = function () {
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
   document.head.appendChild(s);
   gtag('js', new Date());
-  gtag('config', id);
+  gtag('config', id, {
+    send_page_view: true,
+    page_location: window.wfPageLocation()
+  });
+};
+window.wfLoadBeacon = function () {
+  var token = window.WF_CF_BEACON || '';
+  if (!token || document.getElementById('cf-beacon')) return;
+  var s = document.createElement('script');
+  s.id = 'cf-beacon';
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({token: token}));
+  document.head.appendChild(s);
 };
 </script>
-<script src="/assets/consent.js?v=1" defer></script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eac63f2b5dbc4539a2d95249baab6472"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/consent.js?v=2" defer></script><!-- cf-beacon: loaded by consent.js after Allow analytics -->
 </body></html>
