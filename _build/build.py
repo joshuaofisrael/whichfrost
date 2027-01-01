@@ -30,11 +30,11 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focu
         '<rect width="64" height="64" rx="14" fill="#0b3954"/>'
         '<path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49" stroke="#e6f4f1" stroke-width="4" stroke-linecap="round"/>'
         '<circle cx="32" cy="32" r="5" fill="#ffb347"/></svg>')
-LEGAL_LINE = ("© 2026 Joshua Israel Ventures LLC. All rights reserved. "
+LEGAL_LINE = ("© 2027 Joshua Israel Ventures LLC. All rights reserved. "
               "Which Frost is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.")
 FOOT = ("Which Frost lists median last and first frost dates for U.S. cities from NOAA climate normals, "
         "with the USDA hardiness zone and a planting calendar only where a state extension page was transcribed. "
-        "These are long term averages, not a forecast.")
+        "These are long-term climate estimates, not a forecast and not a guarantee for this year.")
 NOAA_HOME = "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
 NOAA_METHOD = "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/doc/Normals_Calculation_Methodology_2020.pdf"
 NWS_FROST = "https://forecast.weather.gov/glossary.php?word=frost"
@@ -50,6 +50,7 @@ UC_FROST = "https://www.ucanr.edu/site/uc-master-gardeners-sacramento-county/fro
 CENSUS_POP = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv"
 PHZM = "https://planthardiness.ars.usda.gov/"
 PRISM = "https://prism.oregonstate.edu/phzm/"
+PRISM_TERMS = "https://prism.oregonstate.edu/terms"
 
 COMP = {
     "S": "Standard. NOAA had 24 or more years, and could fill missing months from nearby stations",
@@ -157,9 +158,14 @@ def meta_sentence(meta):
     return ". ".join(b.rstrip(".") for b in bits) + ("." if bits else "")
 
 def clean_output():
-    keep = {".git", "_build", "assets", "favicon.svg", "README.md", ".gitignore", "_config.yml", ".nojekyll", "LAUNCH-NOTES.md", "indexnow.sh"}
+    keep = {".git", "_build", "assets", "favicon.svg", "README.md", ".gitignore", "_config.yml", ".nojekyll",
+            "LAUNCH-NOTES.md", "indexnow.sh", "LEGAL_GATE_REPORT.md", "license-manifest.csv",
+            "_legal_hold", "tests"}
     for name in os.listdir(ROOT):
         if name in keep:
+            continue
+        # Never rewrite or delete the IndexNow key file from an unrelated clean.
+        if name.endswith(".txt") and name.replace(".txt", "") == INDEXNOW_KEY:
             continue
         path = os.path.join(ROOT, name)
         if os.path.isdir(path):
@@ -200,7 +206,7 @@ def faq_ld(faqs):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
-# Consent Mode v2 defaults stay denied. gtag.js is requested only from consent.js after Allow.
+# Consent Mode v2 defaults stay denied. gtag.js and the Cloudflare beacon load only after Allow.
 GA4_SNIPPET = """<script id="ga4-loader">
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -214,6 +220,10 @@ gtag('consent', 'default', {
 gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
 window.WF_GA4_ID = __GA4__;
+window.WF_CF_BEACON = __BEACON__;
+window.wfPageLocation = function () {
+  try { return location.origin + location.pathname; } catch (e) { return undefined; }
+};
 window.wfLoadGA4 = function () {
   var id = window.WF_GA4_ID || '';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
@@ -224,10 +234,23 @@ window.wfLoadGA4 = function () {
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
   document.head.appendChild(s);
   gtag('js', new Date());
-  gtag('config', id);
+  gtag('config', id, {
+    send_page_view: true,
+    page_location: window.wfPageLocation()
+  });
+};
+window.wfLoadBeacon = function () {
+  var token = window.WF_CF_BEACON || '';
+  if (!token || document.getElementById('cf-beacon')) return;
+  var s = document.createElement('script');
+  s.id = 'cf-beacon';
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({token: token}));
+  document.head.appendChild(s);
 };
 </script>
-<script src="/assets/consent.js?v=1" defer></script>"""
+<script src="/assets/consent.js?v=2" defer></script>"""
 
 # AdSense low-value-content fix (20 Nov 2026): paths listed in _build/thin-noindex.txt
 # get noindex,follow and stay out of the sitemap until they have real unique substance.
@@ -263,10 +286,12 @@ def page(path, title, desc, body, crumbs=None, schemas=None, noindex=False, lega
                         "logo": url("/logo.png")})
     scripts = "".join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False) + "</script>" for b in bits)
     if INDEXABLE:
-        beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
-                  f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
-        ga4 = GA4_SNIPPET.replace("__GA4__", json.dumps(GA4_ID))
-        adsense = ""  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
+        # Beacon token is present for consent.js; the script itself loads only after Allow.
+        beacon = "<!-- cf-beacon: loaded by consent.js after Allow analytics -->"
+        ga4 = (GA4_SNIPPET
+               .replace("__GA4__", json.dumps(GA4_ID))
+               .replace("__BEACON__", json.dumps(CF_BEACON_TOKEN)))
+        adsense = ""  # AdSense detached 21 Nov 2026 until the account is approved (LEGAL_HOLD_ADSENSE). Do not re-add.
     else:
         beacon = "<!-- cf-beacon: added when SITE_INDEXABLE is true -->"
         ga4 = ""
@@ -737,7 +762,7 @@ def city_page(city, cities):
 <div class="answer"><p>{E(lead_frost)}{E(gsl_bit)}</p>
 <p>Station {E(label)} ({E(sid)}), {E(dist)} from the city center. Elevation {s["elev_m"]} m ({elev_ft} ft, converted from the NOAA meters). {E(record)}</p>
 <p>{zone_html}</p></div>
-<p class="note">These figures are 1991 to 2020 climate normals, not a forecast and not a guarantee for this year. A given year can freeze earlier or later. This is not legal advice, not insurance guidance, and not agricultural advice.{E(census_note)} Census 2024 population estimate: {commas(city["pop"])}.</p>
+<p class="note">These figures are 1991 to 2020 climate normals: probability estimates, not a forecast and not a guarantee for this year. A given year can freeze earlier or later. Station file retrieved {PUBLISHED_H}. This is not legal advice, not insurance guidance, and not agricultural advice.{E(census_note)} Census 2024 population estimate: {commas(city["pop"])}.</p>
 <h2>Freeze probability dates</h2>
 <p>Thresholds are the minimum temperature. 36°F is a light frost in many extension guides, 32°F is a freeze, and 28°F is a harder freeze. Blank results use NOAA's own codes, described under the tables. Spring 90 percent is an earlier date (a freeze is still likely). Spring 10 percent is a later date (only a 10 percent chance the last freeze is still to come).</p>
 {frost_table(dates)}
@@ -1802,76 +1827,91 @@ def legal_pages():
 <p>Something look wrong? <a href="/contact/">Tell us</a> and we will re check the station file.</p>''', "About")
     simple("/methodology/", "Which frost date: sources and methods",
            "How Which Frost picks a NOAA station, reads frost probability dates, assigns a USDA zone, and copies extension planting dates.",
-           "Sources and methods", f'''<p class="byline">By {BRAND}. Station files retrieved {PUBLISHED_H}. NCEI product page checked again {PROTECT_GUIDE_PUBLISHED_H}.</p>
+           "Sources and methods", f'''<p class="byline">By {BRAND}. Station files retrieved {PUBLISHED_H}. NCEI product page checked again {PROTECT_GUIDE_PUBLISHED_H}. Rights and wording reviewed {LEGAL_UPDATED_H}.</p>
 <h2>Frost dates</h2>
 <p>The numbers are the NOAA NCEI U.S. Climate Normals for 1991 to 2020, annual and seasonal file, version 1.0.1 (archive dated 20230404). Retrieved {PUBLISHED_H}. Product page: <a href="{NOAA_HOME}" rel="nofollow noopener">U.S. Climate Normals</a>. The probability definition is in the <a href="{NOAA_METHOD}" rel="nofollow noopener">Normals Calculation Methodology 2020</a>.</p>
-<p>For spring, the published date is the chance the last freeze at that threshold happens on or after that date. For fall, it is the chance the first freeze happens on or before that date. We show 36°F, 32°F, and 28°F at 10, 50, and 90 percent. The growing season length is NOAA's own 50 percent figure for 32°F, the number of days the season lasts at least that long in half of years. We do not subtract the two dates to invent a length.</p>
+<p>These dates are climate estimates from a 30 year record. They are not a weather forecast, not a planting guarantee, and not a promise that this year will match the median. For spring, the published date is the chance the last freeze at that threshold happens on or after that date. For fall, it is the chance the first freeze happens on or before that date. We show 36°F, 32°F, and 28°F at 10, 50, and 90 percent. The growing season length is NOAA's own 50 percent figure for 32°F, the number of days the season lasts at least that long in half of years. We do not subtract the two dates to invent a length.</p>
 <p>Special values stay special. -9999 with flag Y is "not computed." -6666 is "too rare to compute" (under a 10 percent chance the temperature occurs). -4444 is "year round risk."</p>
 <h2>Which station</h2>
 <p>The station inventory is the NCEI 30 year list. A city is matched to the nearest station that has a frost product, using the Census Bureau 2024 Gazetteer city point. The cap is 50 miles. Farther than that, the city is skipped. We do not blend two stations. The page shows how many years NOAA used and the completeness flag (S, R, P, or E) from the NCEI readme.</p>
 <h2>Which cities</h2>
 <p>Incorporated places in the Census Bureau Population Estimates Program file sub-est2024, population at least 100,000 in the 2024 estimate. Census place names that are consolidated governments are shown under the common city name, and the census name is printed on the page. Urban Honolulu is omitted: Honolulu International Airport does not have a computed 32°F date (flag Y), and the nearest station that does is about 110 miles away, on Maui.</p>
 <h2>Hardiness zones</h2>
-<p>The zone is the 2023 USDA Plant Hardiness Zone Map value for the ZIP code whose centroid is nearest the city center, from the PRISM Climate Group ZIP tables and the Census 2024 ZCTA gazetteer. The match has to be within 30 miles or we leave the zone off. A neighborhood can sit in a different zone. We do not redraw the map.</p>
+<p>The zone is the 2023 USDA Plant Hardiness Zone Map value for the ZIP code whose centroid is nearest the city center, from the PRISM Climate Group ZIP tables and the Census 2024 ZCTA gazetteer. The match has to be within 30 miles or we leave the zone off. A neighborhood can sit in a different zone. We do not redraw the map, and we do not host the USDA map image.</p>
+<h2>Data rights and sources we do not copy</h2>
+<p>NOAA NCEI climate normals figures used here are U.S. government works. In the United States those works are generally not subject to copyright. Each city page cites the station and the NCEI product.</p>
+<p>The 2023 USDA Plant Hardiness Zone Map and the PRISM ZIP zone tables have their own terms. Which Frost prints a zone label for a matched ZIP. It does not republish the map graphics or redistribute the GIS datasets. See the <a href="{PHZM}" rel="nofollow noopener">USDA PHZM site</a> and the <a href="{PRISM_TERMS}" rel="nofollow noopener">PRISM terms of use</a>.</p>
+<p>Third-party frost-date websites are not a source for this site. Which Frost does not scrape or copy frost tables from commercial or hobby frost-date pages. Dates come from the NCEI by-station archive in <code>_build/cache</code>.</p>
 <h2>Planting calendars</h2>
 <p>Colorado uses CSU Extension GardenNotes #720 (reviewed September 2024). Offsets are counted from the city's NOAA 50 percent last spring freeze. Soil temperature rules in that guide are not turned into dates, because we do not have those soil normals.</p>
 <p>Georgia uses University of Georgia Extension Circular 943 (full review 10 March 2026), as the middle Georgia calendar. The north and south adjustments in that circular are quoted. They are not applied as a new set of dates.</p>
 <p>New Hampshire uses the UNH Extension fact sheet "Growing Vegetables: When to Plant Your Vegetable Garden," retrieved {PUBLISHED_H}. Offsets are counted from the NOAA date, not from the Memorial Day example in that fact sheet.</p>
 <p>Every other state has no transcribed calendar in this build. The city page says so.</p>
-<h2>Checked</h2><p>Station files and the city match were retrieved {PUBLISHED_H}. Rebuild from the cache in <code>_build/cache</code> without downloading again. Re check when NCEI publishes a new normals period.</p>
-<p>On {PROTECT_GUIDE_PUBLISHED_H} the NCEI product page still called the 1991 to 2020 normals the latest set, said a new set is produced about every 10 years, and said the 2023 v1.0.1 update left agricultural normals unchanged. City frost dates were not replaced.</p>
+<h2>Data timestamps</h2>
+<p>Station files and the city match were retrieved {PUBLISHED_H} into <code>_build/cache</code> (see <code>retrieval.json</code>). The normals product file is NCEI v1.0.1, archive dated 20230404, period 1991 to 2020. Rebuild HTML from that cache without downloading again. Re check when NCEI publishes a new normals period.</p>
+<p>On {PROTECT_GUIDE_PUBLISHED_H} the NCEI product page still called the 1991 to 2020 normals the latest set, said a new set is produced about every 10 years, and said the 2023 v1.0.1 update left agricultural normals unchanged. City frost dates were not replaced. Rights wording on this page was reviewed {LEGAL_UPDATED_H}.</p>
 <p>City pages are listed by <a href="/states/">state</a> and by <a href="/zones/">USDA zone</a>, or compared directly on the <a href="/longest-and-shortest-growing-season/">longest and shortest growing season</a> and <a href="/no-computed-frost-date/">no computed frost date</a> pages. <a href="/guides/protect-plants-from-frost/">How to protect plants from frost</a> cites extension pages on covers, soil water, and pots. It is not a frost date and it does not change a city table.</p>''', "Sources and methods",
            faqs=[
                ("How does Which Frost pick a station?",
                 "A city is matched to the nearest NOAA station that has a frost product, using the Census Bureau 2024 Gazetteer city point. The cap is 50 miles. Farther than that, the city is skipped. Which Frost does not blend two stations."),
                ("Which planting calendars are transcribed?",
                 "Colorado uses CSU Extension GardenNotes #720. Georgia uses University of Georgia Extension Circular 943. New Hampshire uses the UNH Extension fact sheet on when to plant a vegetable garden. Every other state has no transcribed calendar in this build."),
-               ("Are there pages that compare cities to each other?",
-                "The longest and shortest growing season page and the no computed frost date page both read the same per station cache as every city page and rank or group cities by one NOAA element, without adding a new source."),
-           ])
+               ("Are frost dates a guarantee for this year?",
+                "No. The dates are NOAA probability estimates from 1991 to 2020 climate normals. A given year can freeze earlier or later. They are not a forecast and not a planting guarantee."),
+           ],
+           lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
     simple("/image-policy/", f"Image policy | {BRAND}", "Which Frost image marks and AI-generated article photos, and how they are labeled.",
            "Image policy", '''<p>The logo, favicon, and social (og) image are original drawings made for this site: a navy square, a pale snowflake, and a gold center. They are not photographs, not a copy of a weather service mark, and not the USDA zone map.</p>
 <p>City, state, and zone lookup pages do not use news photos. Guide articles that carry a hero photo use a single realistic, news-style image generated for that page. Those photos are labeled AI-generated in the caption, and the image links here. They are not photographs of a real garden, person, or place. Hosted files include <code>/assets/images/tomato-seedlings-frost-dawn.webp</code> , <code>/assets/images/frost-covered-lawn-dawn.webp</code> and <code>/assets/images/frost-cloth-garden-bed.webp</code>.</p>
 <p>If a page needs a photo that is not yet on the site, that page stays out of the live sitemap until the image is added.</p>''', "Image policy")
     simple("/disclaimer/", f"Disclaimer | {BRAND}", "Which Frost publishes climate averages, not a forecast and not agricultural, legal, or insurance advice.",
-           "Disclaimer", f'''<p>Last updated {PUBLISHED_H}.</p>
-<h2>Averages, not a forecast</h2><p>Frost dates are 30 year climate normals. A given year can freeze earlier or later than the median. Nothing on this site is a weather forecast. Check a forecast if you need the next few nights.</p>
+           "Disclaimer", f'''<p>Last updated {LEGAL_UPDATED_H}.</p>
+<h2>Estimates, not a forecast and not a guarantee</h2><p>Frost dates on this site are NOAA probability estimates from 30 year climate normals (1991 to 2020). A 50 percent date is a median, not a promise. A given year can freeze earlier or later. Nothing on this site is a weather forecast, a harvest guarantee, or a safe planting certificate. Check a forecast if you need the next few nights.</p>
 <h2>Not professional advice</h2><p>Planting notes repeat a state extension publication and, where the publication uses an offset, count that offset from the NOAA median. This is not legal advice, not insurance guidance, and not agricultural advice. Crop choice, elevation, soil, and a cold spring are yours to judge. The extension page and the station file outrank this summary if they disagree.</p>
-<h2>Stations and zones</h2><p>The nearest station is not the same as every backyard in the city. A zone from the nearest ZIP code centroid can differ from a hill or a valley a few miles away.</p>
-<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for any loss from use of this site. See the <a href="/terms/">terms of use</a>.</p>''', "Disclaimer", legal=True)
+<h2>Stations and zones</h2><p>The nearest station is not the same as every backyard in the city. A zone from the nearest ZIP code centroid can differ from a hill or a valley a few miles away. Zone labels point at the USDA map; they do not replace looking up your own ZIP on the official map.</p>
+<h2>Data age</h2><p>Station files in the site cache were retrieved {PUBLISHED_H}. The normals product period is 1991 to 2020 (NCEI v1.0.1, archive dated 20230404). See <a href="/methodology/">sources and methods</a> for timestamps and rights.</p>
+<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for any loss from use of this site. See the <a href="/terms/">terms of use</a>.</p>''', "Disclaimer", legal=True,
+           lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
     simple("/terms/", f"Terms of Use | {BRAND}", "Terms of use for Which Frost (whichfrost.com).",
-           "Terms of use", f'''<p>Last updated {PUBLISHED_H}. These terms govern your use of whichfrost.com ("Which Frost", "we", "us"). Which Frost is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. By using the site you agree to these terms.</p>
-<h2>Information only</h2><p>The site publishes climate normals, zone lookups, and cited extension timing to help you plan a garden. It is not legal advice, not insurance guidance, and not agricultural advice. A frost date is not a promise about this year.</p>
+           "Terms of use", f'''<p>Last updated {LEGAL_UPDATED_H}. These terms govern your use of whichfrost.com ("Which Frost", "we", "us"). Which Frost is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. By using the site you agree to these terms.</p>
+<h2>Information only</h2><p>The site publishes climate normals, zone lookups, and cited extension timing to help you plan a garden. It is not legal advice, not insurance guidance, and not agricultural advice. A frost date is a climate estimate, not a promise about this year and not a planting guarantee.</p>
 <h2>Accuracy</h2><p>We cite the station and the publication. We make no warranty that a page is complete or free of error. Report a mistake on the <a href="/contact/">contact page</a>.</p>
 <h2>Acceptable use</h2><p>You may read the site and share links. You may not scrape it in bulk, republish the original text or the compiled city tables without permission, misuse the contact form, or try to disrupt the site.</p>
-<h2>Intellectual property</h2><p>Original text, the compiled tables, and the site design belong to Joshua Israel Ventures LLC. NOAA, Census, USDA, and extension names belong to their publishers and are used to identify sources.</p>
-<h2>Third party services</h2><p>The site is hosted on GitHub Pages and links to NOAA, Census, USDA, PRISM, and extension sites. The contact form can send mail through FormSubmit. The public site loads Cloudflare Web Analytics, and it loads Google Analytics 4 only if you allow it. See the <a href="/privacy/">privacy policy</a>. We are not responsible for those services.</p>
+<h2>Intellectual property</h2><p>Original text, the compiled tables, and the site design belong to Joshua Israel Ventures LLC. NOAA NCEI climate normals figures are U.S. government works. USDA hardiness zone map materials and PRISM ZIP tables have their own terms; this site prints zone labels and links the official map rather than copying map graphics. Extension names belong to their publishers and are used to identify sources. See the <a href="/copyright/">copyright</a> page and <a href="/methodology/">sources and methods</a>.</p>
+<h2>Third party services</h2><p>The site is hosted on GitHub Pages and links to NOAA, Census, USDA, PRISM, and extension sites. The contact form can send mail through FormSubmit. On the public build, Cloudflare Web Analytics and Google Analytics 4 load only after you allow analytics. See the <a href="/privacy/">privacy policy</a>. We are not responsible for those services.</p>
 <h2>Disclaimer of warranties and limitation of liability</h2><p>The site is provided "as is" and "as available". To the fullest extent permitted by law, Joshua Israel Ventures LLC disclaims all warranties, express or implied, and is not liable for indirect, incidental, special, consequential, or punitive damages, or any loss from use of the site. Our total liability for any claim relating to the site is limited to 100 U.S. dollars.</p>
 <h2>Indemnity</h2><p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or your breach of these terms.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of the State of Florida, without regard to conflict of law rules. Disputes will be heard in the state or federal courts in Florida, and you consent to that jurisdiction.</p>
-<h2>Changes</h2><p>We may update these terms. The date above is the latest version.</p>''', "Terms of use", legal=True)
+<h2>Changes</h2><p>We may update these terms. The date above is the latest version.</p>''', "Terms of use", legal=True,
+           lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
     simple("/privacy/", f"Privacy Policy | {BRAND}", "Privacy policy for Which Frost (whichfrost.com).",
            "Privacy policy", f'''<p>Last updated {LEGAL_UPDATED_H}. This policy explains how Which Frost (whichfrost.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
-<h2>Analytics</h2><p>Which Frost names the two analytics tools the public site uses.</p>
-<p>Cloudflare Web Analytics loads on every public page. It does not use cookies and does not track you across sites. It records basic, aggregated information such as the page, the referrer, the browser, and the country. The preview build does not load it.</p>
-<p>Google Analytics 4 loads on a public page only after you choose Allow analytics on the consent banner. The preview build does not load it. The Google tag is not requested until that choice. Until then, Consent Mode v2 defaults keep ad storage, ad user data, ad personalization, and analytics storage denied.</p>
+<h2>Analytics</h2><p>Which Frost names the two analytics tools the public site can use after you allow them.</p>
+<p>Cloudflare Web Analytics and Google Analytics 4 both load only after you choose Allow analytics on the consent banner (or after you reopen Cookie settings and allow). The preview build does not load either. Until then, Consent Mode v2 defaults keep ad storage, ad user data, ad personalization, and analytics storage denied, and the Google tag script is not requested.</p>
+<p>Cloudflare Web Analytics does not use cookies and does not track you across sites. It records basic, aggregated information such as the page, the referrer, the browser, and the country. Google Analytics 4 may set its own cookies after you allow it. The page address sent to Google Analytics is stripped to the origin and path (no query string).</p>
+<p>A Global Privacy Control (GPC) signal is treated as a refuse choice. Accept and Reject are both shown on the banner. Cookie settings in the footer reopens the choice so you can withdraw consent.</p>
 <h2>Contact</h2><p>If you email us or use the contact form, your name, email address, and message are used to reply. The form is delivered by FormSubmit (formsubmit.co). We keep messages only as long as needed to respond.</p>
-<h2>Advertising</h2><p>Which Frost loads the Google AdSense script and a <code>google-adsense-account</code> meta tag (publisher {ADSENSE_PUB}) on public pages so the site can be verified for Google AdSense. No ad units are placed on pages today, so you should not see display ads. If we start showing ads, they will be labeled, and this policy and the <a href="/ad-disclosure/">advertising disclosure</a> will say so. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
-<h2 id="cookies">Cookies</h2><p>Which Frost does not set its own cookie. The allow or refuse choice is stored in this browser's local storage as wf-ga4-consent, with the value granted or denied, so the banner can stay dismissed. If you allow analytics, Google Analytics 4 may set its own cookies and receive the page address. Consent Mode v2 still defaults ad storage, ad user data, and ad personalization to denied while no ad units are shown.</p>
-<p>Choose Cookie settings in the footer to change your choice. Blocking cookies and local storage does not block the frost dates. See the <a href="/ad-disclosure/">advertising disclosure</a>.</p>
+<h2>Advertising</h2><p>AdSense is on hold (<code>LEGAL_HOLD_ADSENSE</code>). Public pages do not load the Google AdSense script and do not place ad units. Publisher id {ADSENSE_PUB} is reserved in site config only. If ads return later, they will be labeled, gated behind consent, and this policy plus the <a href="/ad-disclosure/">advertising disclosure</a> will say so. Personalized ads in the EEA, UK, or Switzerland would also need a Google-certified CMP, which this site does not currently provide.</p>
+<h2 id="cookies">Cookies</h2><p>Which Frost does not set its own cookie. The allow or refuse choice is stored in this browser's local storage as wf-ga4-consent, with the value granted or denied, so the banner can stay dismissed. If you allow analytics, Google Analytics 4 may set its own cookies and receive the stripped page address. Consent Mode v2 still defaults ad storage, ad user data, and ad personalization to denied while no ad units are shown.</p>
+<p>Choose Cookie settings in the footer to change or withdraw your choice. Blocking cookies and local storage does not block the frost dates. See the <a href="/ad-disclosure/">advertising disclosure</a>.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2><p>You can ask us to access, correct, or delete personal information we hold. Use the <a href="/contact/">contact page</a>. Residents of some states and countries may have additional rights, which we will honor.</p>
 <h2>Children</h2><p>The site is a general audience reference and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
 <h2>Changes</h2><p>We will post changes on this page with a new date.</p>''', "Privacy", legal=True,
            lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
     simple("/copyright/", f"Copyright and DMCA | {BRAND}", "Copyright and DMCA notice for Which Frost (whichfrost.com).",
-           "Copyright and DMCA", f'''<p>Last updated {PUBLISHED_H}. Original text, compilation, and design on whichfrost.com are owned by Joshua Israel Ventures LLC. Climate figures are U.S. government work, cited to the station. Extension wording is summarized and linked, not copied as a full publication.</p>
+           "Copyright and DMCA", f'''<p>Last updated {LEGAL_UPDATED_H}. Original text, compilation, and design on whichfrost.com are owned by Joshua Israel Ventures LLC.</p>
+<h2>Climate and zone data</h2>
+<p>NOAA NCEI U.S. Climate Normals figures shown on city pages are U.S. government works. In the United States those works are generally not subject to copyright. Each page cites the station and the NCEI product. The compiled city-to-station match and original site wording remain owned by Joshua Israel Ventures LLC.</p>
+<p>The 2023 USDA Plant Hardiness Zone Map has its own terms. Which Frost prints a zone label from PRISM ZIP tables for a matched ZIP code and links the official map. It does not copy the USDA map graphics onto these pages and does not redistribute the GIS datasets. See <a href="{PHZM}" rel="nofollow noopener">planthardiness.ars.usda.gov</a> and the <a href="{PRISM_TERMS}" rel="nofollow noopener">PRISM terms of use</a>.</p>
+<p>Third-party frost-date websites are not sources here. Their terms typically forbid copying frost tables. Which Frost does not scrape or republish those sites.</p>
+<p>Extension planting wording is summarized and linked, not copied as a full publication. Extension publications remain the property of their publishers.</p>
 <h2>DMCA notice</h2><p>If you believe a page infringes your copyright, email the contact address on the <a href="/contact/">contact page</a> with: your signature, the work you own, the URL on this site, your contact information, a statement that you have a good faith belief the use is not authorized, and a statement under penalty of perjury that your notice is accurate and that you are the owner or the owner's agent. We will review complete notices and remove material that we agree is infringing.</p>
-<h2>Counter notice</h2><p>If you believe a removal was a mistake, send a counter notice with the same contact path, including your signature, the material and URL, a statement under penalty of perjury that the material was removed by mistake, and consent to the jurisdiction of the federal court in your district (or in Florida, if you are outside the United States).</p>''', "Copyright and DMCA", legal=True)
-    simple("/ad-disclosure/", f"Advertising disclosure | {BRAND}", "Which Frost has AdSense verification tags but no ad units yet. How ads will be labeled.",
+<h2>Counter notice</h2><p>If you believe a removal was a mistake, send a counter notice with the same contact path, including your signature, the material and URL, a statement under penalty of perjury that the material was removed by mistake, and consent to the jurisdiction of the federal court in your district (or in Florida, if you are outside the United States).</p>''', "Copyright and DMCA", legal=True,
+           lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
+    simple("/ad-disclosure/", f"Advertising disclosure | {BRAND}", "Which Frost has no ad units and AdSense is on hold. How ads would be labeled later.",
            "Advertising disclosure", f'''<p>Last updated {LEGAL_UPDATED_H}. Which Frost has no affiliate links. Nothing on the site is paid placement by a seed company, a tool maker, or an extension. Editorial frost dates are not for sale.</p>
-<p>The public pages load the Google AdSense script and a publisher meta tag ({ADSENSE_PUB}) for site verification. No ad units are placed today, so pages should not show display ads. If that changes, ads will be labeled as advertising, and this page will name the network. Which Frost is a trade name of Joshua Israel Ventures LLC.</p>''', "Advertising disclosure", legal=True,
+<p>AdSense is on hold (<code>LEGAL_HOLD_ADSENSE</code>). Pages do not load the Google AdSense script, do not set a <code>google-adsense-account</code> meta tag, and do not place ad units. Publisher id {ADSENSE_PUB} remains in config for a later launch decision. If ads return, they will be labeled as advertising, loaded only after consent, and this page will name the network. Personalized ads for EEA, UK, or Switzerland visitors would require a Google-certified CMP, which is not configured today. Which Frost is a trade name of Joshua Israel Ventures LLC.</p>''', "Advertising disclosure", legal=True,
            lastmod=LEGAL_UPDATED, published=PUBLISHED, modified=LEGAL_UPDATED)
     simple("/contact/", f"Contact {BRAND}", "Contact Which Frost by email about a station, a date, or a correction.",
            "Contact us", f'''<p>Questions and corrections go to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
@@ -1912,7 +1952,10 @@ def not_found():
 def extras(cities):
     open(os.path.join(ROOT, "CNAME"), "w").write(DOMAIN + "\n")
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")
-    open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY + "\n")
+    # Leave an existing IndexNow key file untouched (legal-gate instruction).
+    key_path = os.path.join(ROOT, INDEXNOW_KEY + ".txt")
+    if not os.path.exists(key_path):
+        open(key_path, "w").write(INDEXNOW_KEY + "\n")
     # AdSense ads.txt (publisher verification). No ad units on pages yet.
     open(os.path.join(ROOT, "ads.txt"), "w").write("")  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
     bots = ["*", "Googlebot", "Bingbot", "Mediapartners-Google", "OAI-SearchBot", "ChatGPT-User",

@@ -31,6 +31,6 @@ The legal gate must report `0 HOLD_REVIEW`.
 7. Add the domain property in Google Search Console and Bing. Bing import needs Joshua's Microsoft sign in.
 8. Add whichfrost.com to the Cloudflare Web Analytics host list after the beacon loads.
 
-The launch build loads the shared JI Ventures Analytics 2 beacon on every page, including before a cookie choice. Google Analytics 4 uses Consent Mode v2 defaults of denied and does not request gtag.js until the visitor chooses Allow analytics. Cookie settings in the footer reopens that choice. The privacy page names both Cloudflare Web Analytics and Google Analytics 4.
+The launch build does not request Google Analytics 4 or the Cloudflare Web Analytics beacon until the visitor chooses Accept on the consent banner (or Cookie settings). Consent Mode v2 defaults stay denied. Reject and Global Privacy Control keep analytics off. The privacy page names both tools and states AdSense is on hold (`LEGAL_HOLD_ADSENSE`).
 
-AdSense is not part of v1. The ad disclosure says the site shows no ads.
+AdSense script and ad units are not part of the current build. The ad disclosure says so.

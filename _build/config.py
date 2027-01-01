@@ -26,8 +26,10 @@ GROWING_SEASON_PAGES_PUBLISHED_H = "18 Nov 2026"
 # Explicit publish dates for pages whose content changed after launch (not the build clock).
 ZONE_REFRESH_PUBLISHED = "2026-11-19"
 ZONE_REFRESH_PUBLISHED_H = "19 Nov 2026"
-LEGAL_UPDATED = "2026-11-19"
-LEGAL_UPDATED_H = "19 Nov 2026"
+LEGAL_UPDATED = "2027-01-01"
+LEGAL_UPDATED_H = "1 Jan 2027"
+# Consent gate: Cloudflare Web Analytics + GA4 load only after Allow (see assets/consent.js).
+LEGAL_HOLD_ADSENSE = True  # AdSense script detached until account approval; do not re-enable in build.
 TOMATO_GUIDE_PUBLISHED = "2026-11-19"
 TOMATO_GUIDE_PUBLISHED_H = "19 Nov 2026"
 # Anchorage city page and the Alaska state hub. The NOAA station file is still
